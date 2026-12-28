@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "start": "node scripts/migrate.mjs && HOST=${HOST:-0.0.0.0} node .output/server/index.mjs",
+    "test": "tsx --test src/lib/*.test.ts",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

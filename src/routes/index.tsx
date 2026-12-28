@@ -1,12 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  FlaskConical,
-  FileText,
-  ShieldCheck,
-  Link2,
-  Mountain,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import heroVialsUnified from "@/assets/hero-vials-unified.jpg";
 import salmon from "@/assets/salmon-emblem.png";
@@ -43,34 +36,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const pillars = [
-  {
-    icon: FlaskConical,
-    title: "Analytical Testing",
-    body: "Third-party and in-house testing for quality and purity.",
-  },
-  {
-    icon: FileText,
-    title: "Lot-Specific Documentation",
-    body: "Each lot includes detailed COA and analytical results.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Transparency",
-    body: "Clear specifications, full documentation, no hidden materials.",
-  },
-  {
-    icon: Link2,
-    title: "Batch Tracking",
-    body: "Product specific lot numbers and COAs provided.",
-  },
-  {
-    icon: Mountain,
-    title: "Research Focused",
-    body: "Materials for qualified researchers and institutions.",
-  },
-];
 
 function Home() {
   return (
@@ -128,25 +93,6 @@ function Home() {
       </section>
 
       <TribalDivider emblem />
-
-      <section className="border-b border-border/70 surface-deep">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 md:px-8 lg:grid-cols-5">
-          {pillars.map(({ icon: Icon, title, body }) => (
-            <div
-              key={title}
-              className="tribal-card flex flex-col items-center border-border/60 px-2 pb-9 text-center lg:border-r lg:last:border-r-0"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/40">
-                <Icon className="h-5 w-5 text-primary" />
-              </span>
-              <h3 className="eyebrow mt-4 text-foreground">{title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <TribalDivider />
 
       <section className="bg-parchment text-parchment-foreground">
         <div className="mx-auto max-w-7xl gap-10 px-4 py-16 md:px-8 lg:grid lg:grid-cols-[260px_1fr]">
