@@ -73,8 +73,6 @@ function CompoundDetail() {
     ["Category", compound.category],
     ["Purity", compound.purity],
     ["Presentation", compound.presentation],
-    ["Website", "mytribepeptides.com"],
-    ["Molecular weight", compound.molecularWeight],
     ["CAS number", compound.casNumber],
     ["Storage", compound.storage],
   ].filter(([, value]) => Boolean(value));

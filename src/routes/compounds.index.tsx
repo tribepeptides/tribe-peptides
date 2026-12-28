@@ -120,10 +120,8 @@ function CompoundsIndex() {
                   {[
                     ["Strength / presentation", compound.presentation],
                     ["Purity", compound.purity],
-                    ["Molecular weight", compound.molecularWeight],
                     ["CAS number", compound.casNumber],
                     ["Storage", compound.storage],
-                    ["Website", "mytribepeptides.com"],
                   ].filter(([, v]) => Boolean(v)).map(([label, value]) => (
                     <div key={label} className="grid grid-cols-[8rem_1fr] gap-3 py-2">
                       <dt className="text-muted-foreground">{label}</dt>
