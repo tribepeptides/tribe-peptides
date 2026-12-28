@@ -1,0 +1,2 @@
+DROP POLICY "Researchers can read own order requests" ON public.orders;
+COMMENT ON COLUMN public.orders.owner_note IS 'Private owner notes; customer receipts must project only safe request fields through an authenticated server function.';

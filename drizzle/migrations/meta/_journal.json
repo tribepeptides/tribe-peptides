@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791857760532,
+      "tag": "0000_researcher_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792388436452,
+      "tag": "0001_owner_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792388659296,
+      "tag": "0002_customer_order_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792388674962,
+      "tag": "0003_private_owner_order_notes",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792390034721,
+      "tag": "0004_add_verification_contact_email_country",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794934659325,
+      "tag": "0005_order_ruo_acknowledgement",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794945305376,
+      "tag": "0006_crypto_payments",
+      "breakpoints": true
+    }
+  ]
+}

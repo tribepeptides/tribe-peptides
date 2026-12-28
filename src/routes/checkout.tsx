@@ -1,0 +1,165 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useState, type FormEvent } from "react";
+import { Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { PaymentNote } from "@/components/site/PaymentNote";
+import { useCart } from "@/lib/cart";
+import { orderingEnabled } from "@/lib/site-config";
+import { compounds } from "@/lib/compounds";
+import { priceCents, formatUsd } from "@/lib/prices";
+import { startCaravelCheckout } from "@/lib/checkout.functions";
+
+export const Route = createFileRoute("/checkout")({
+  head: () => ({
+    meta: [
+      { title: "Checkout — Tribe Peptide Research" },
+      {
+        name: "description",
+        content: "Pay for research compounds with card, Apple Pay, Google Pay, or crypto.",
+      },
+      { property: "og:title", content: "Checkout — Tribe Peptide Research" },
+      {
+        property: "og:description",
+        content: "Pay for research compounds with card, Apple Pay, Google Pay, or crypto.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: Checkout,
+});
+
+function Checkout() {
+  const cart = useCart();
+  const submit = useServerFn(startCaravelCheckout);
+  const [confirmed, setConfirmed] = useState(false);
+  const [requestKey, setRequestKey] = useState("");
+  const mutation = useMutation({
+    mutationFn: (data: unknown) => submit({ data }),
+    onSuccess: (result) => {
+      window.location.href = result.checkoutUrl;
+    },
+  });
+  const missing = cart.items.some((item) => !priceCents[item.slug]);
+  const total = missing ? 0 : cart.items.reduce((sum, item) => sum + (priceCents[item.slug] ?? 0) * item.quantity, 0);
+
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const values = new FormData(event.currentTarget);
+    const key = requestKey || crypto.randomUUID();
+    setRequestKey(key);
+    mutation.mutate({
+      items: cart.items,
+      name: values.get("name"),
+      email: values.get("email"),
+      address: values.get("address"),
+      note: values.get("note") ?? "",
+      confirm: confirmed,
+      requestKey: key,
+    });
+  }
+
+  if (!orderingEnabled) {
+    return (
+      <section className="mx-auto max-w-3xl px-5 py-20">
+        <h1 className="font-display text-4xl">Checkout</h1>
+        <p className="mt-4 text-muted-foreground">
+          Orders are not open yet. Your selection is saved, and you can still browse the research catalog or send us a
+          question.
+        </p>
+        <Button asChild variant="outline" className="mt-7">
+          <Link to="/compounds">Browse compounds</Link>
+        </Button>
+      </section>
+    );
+  }
+
+  return (
+    <section className="mx-auto max-w-5xl px-4 py-14 md:px-8">
+      <p className="eyebrow text-primary">Tribe · Checkout</p>
+      <h1 className="mt-3 font-display text-4xl">Checkout</h1>
+      <p className="mt-4 text-muted-foreground">
+        Review your order, then pay with card, Apple Pay, Google Pay, or crypto on the secure Caravel Pay page.
+      </p>
+      <PaymentNote />
+      {!cart.items.length ? (
+        <Button asChild variant="outline" className="mt-8">
+          <Link to="/compounds">Choose compounds</Link>
+        </Button>
+      ) : (
+        <div className="mt-9 grid gap-10 md:grid-cols-[1.3fr_1fr]">
+          <form onSubmit={send} className="space-y-5">
+            <label className="block space-y-2 text-sm">
+              Full name
+              <Input name="name" required maxLength={150} autoComplete="name" />
+            </label>
+            <label className="block space-y-2 text-sm">
+              Email
+              <Input name="email" type="email" required maxLength={200} autoComplete="email" />
+            </label>
+            <label className="block space-y-2 text-sm">
+              Shipping address
+              <Textarea name="address" required maxLength={1000} autoComplete="street-address" />
+            </label>
+            <label className="block space-y-2 text-sm">
+              Notes (optional)
+              <Textarea name="note" maxLength={2000} />
+            </label>
+            <label className="flex items-start gap-3 text-sm leading-relaxed">
+              <Checkbox checked={confirmed} onCheckedChange={(value) => setConfirmed(value === true)} className="mt-1" />
+              <span>I confirm this request is for qualified research use only, not human or veterinary use.</span>
+            </label>
+            {mutation.error ? (
+              <p role="alert" className="text-sm text-primary">
+                {mutation.error.message}
+              </p>
+            ) : null}
+            <Button type="submit" disabled={!confirmed || missing || mutation.isPending}>
+              <Send />
+              {mutation.isPending ? "Opening payment…" : "Continue to payment"}
+            </Button>
+          </form>
+          <aside className="border-t border-border pt-5 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+            <h2 className="font-display text-2xl">Order summary</h2>
+            <div className="mt-4 space-y-5">
+              {cart.items.map((item) => {
+                const compound = compounds.find((entry) => entry.slug === item.slug);
+                return (
+                  compound && (
+                    <div key={item.slug} className="flex gap-3">
+                      <img src={compound.image} alt={compound.name} className="size-16 rounded-sm object-cover" />
+                      <div className="min-w-0 text-sm">
+                        <p>{compound.name}</p>
+                        <p className="mt-1 text-muted-foreground">Quantity: {item.quantity}</p>
+                        <p className="text-xs text-primary">
+                          {priceCents[item.slug]
+                            ? formatUsd((priceCents[item.slug] ?? 0) * item.quantity)
+                            : "Contact to order"}
+                        </p>
+                      </div>
+                    </div>
+                  )
+                );
+              })}
+            </div>
+            <p className="mt-5 border-t border-border pt-4 font-display text-xl">
+              {missing ? "Contact to order — some prices are not set yet" : `Total ${formatUsd(total)} USD`}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              You will choose card, Apple Pay, Google Pay, or crypto on the next page.
+            </p>
+            <Button asChild variant="link" className="mt-3 px-0">
+              <Link to="/cart">Edit selection</Link>
+            </Button>
+          </aside>
+        </div>
+      )}
+    </section>
+  );
+}
