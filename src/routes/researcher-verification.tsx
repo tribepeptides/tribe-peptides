@@ -29,14 +29,6 @@ export const Route = createFileRoute("/researcher-verification")({
   component: ResearcherVerification,
 });
 
-const requirements = [
-  "A researcher email address where we can contact you.",
-  "The country where your research work takes place.",
-  "Your researcher type and, if applicable, the laboratory or institution placing orders.",
-  "The name and role of the researcher responsible for the account.",
-  "Confirmation that materials will be used for laboratory research only.",
-];
-
 function ResearcherVerification() {
   const navigate = useNavigate();
   const { session, ready } = useAuthSession();
@@ -85,7 +77,7 @@ function ResearcherVerification() {
 
   return (
     <>
-      <section className="mx-auto grid max-w-7xl gap-12 px-4 py-14 md:grid-cols-[1fr_320px] md:px-8 md:py-16">
+      <section className="mx-auto max-w-2xl px-4 py-14 md:px-8 md:py-16">
         {!ready ? null : !session ? (
           <div className="rounded-sm border border-border/60 bg-card p-6">
             <h2 className="font-display text-xl text-foreground">Sign in to continue</h2>
@@ -244,17 +236,6 @@ function ResearcherVerification() {
             ) : null}
           </form>
         )}
-
-        <aside className="rounded-sm border border-border/60 bg-card p-6">
-          <h2 className="eyebrow text-primary">What we need</h2>
-          <ul className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground">
-            {requirements.map((item) => (
-              <li key={item} className="border-l border-primary/40 pl-4">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </aside>
       </section>
     </>
   );
