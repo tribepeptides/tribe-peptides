@@ -82,7 +82,7 @@ function Home() {
           <div className="relative z-10 max-w-xl lg:max-w-none lg:pr-4">
             <p className="hero-eyebrow">
               <span className="hero-eyebrow-rule" aria-hidden="true" />
-              Pacific Northwest · Research Use Only
+              Independently Tested · Research Use Only
             </p>
             <h1 className="mt-6 max-w-xl text-[2.65rem] leading-[1.08] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[3.65rem] lg:leading-[1.06]">
               Made for Transparency.

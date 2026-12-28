@@ -54,9 +54,8 @@ function About() {
             each shipment from production to delivery.
           </p>
           <p>
-            The salmon in our mark comes from Pacific Northwest tradition — a symbol of
-            resilience, precision and purpose. It reflects how we work: upstream, patient
-            and exact.
+            The salmon in our mark is a symbol of resilience, precision and purpose. It
+            reflects how we work: upstream, patient and exact.
           </p>
           <p>
             Every material we list is intended for qualified laboratory research use only.
