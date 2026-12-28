@@ -1,10 +1,24 @@
 // Only owner-confirmed product strengths are published. Unknown specifications stay empty.
-export const catalogAdditions = [
+export type CatalogAddition = {
+  slug: string;
+  name: string;
+  strength: string;
+  category: string;
+  presentation?: string;
+};
+
+export const catalogAdditions: CatalogAddition[] = [
   { slug: "klow", name: "Klow", strength: "80 mg", category: "Research Compound" },
   { slug: "glow", name: "Glow", strength: "70 mg", category: "Research Compound" },
   { slug: "t2", name: "GLP-2 / T", strength: "30 mg", category: "Research Compound" },
   { slug: "r3", name: "GLP-3 / R", strength: "30 mg", category: "Research Compound" },
-  { slug: "nad", name: "NAD", strength: "1000 mg", category: "Research Compound" },
+  {
+    slug: "nad",
+    name: "NAD",
+    strength: "1000 mg",
+    category: "Research Compound",
+    presentation: "1000 mg, sealed 5 mL amber glass vial",
+  },
   { slug: "mots-c", name: "MOTS-c", strength: "40 mg", category: "Peptide" },
   { slug: "tesamorelin", name: "Tesamorelin", strength: "10 mg", category: "Peptide" },
   {

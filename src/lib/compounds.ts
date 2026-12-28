@@ -169,7 +169,9 @@ export const compounds: Compound[] = [
     category: product.category,
     summary: `${product.name}${product.strength ? ` — ${product.strength}` : ""}. For laboratory research use only.`,
     purity: "",
-    presentation: product.strength ? `${product.strength}, sealed glass vial` : "Sealed glass vial",
+    presentation:
+      product.presentation ??
+      (product.strength ? `${product.strength}, sealed glass vial` : "Sealed glass vial"),
     storage: "",
     molecularWeight: "",
     casNumber: "",
