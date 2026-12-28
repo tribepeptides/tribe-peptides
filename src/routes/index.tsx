@@ -47,7 +47,7 @@ function Home() {
               <span className="hero-eyebrow-rule" aria-hidden="true" />
               Independently Tested · Research Use Only
             </p>
-            <h1 className="mt-6 max-w-xl text-[2.65rem] leading-[1.08] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[3.65rem] lg:leading-[1.06]">
+            <h1 className="mt-6 max-w-xl text-[2.65rem] leading-[1.08] tracking-[-0.01em] text-foreground sm:text-5xl lg:text-[3.65rem] lg:leading-[1.06]">
               Made for Transparency.
               <br />
               Rooted in Discovery.
@@ -183,7 +183,7 @@ function Home() {
               ["24 h", "Verified order processing"],
             ].map(([value, label]) => (
               <div key={label} className="rounded-sm border border-border/60 p-5">
-                <dt className="font-display text-3xl text-primary">{value}</dt>
+                <dt className="font-display text-3xl font-semibold tracking-tight text-primary">{value}</dt>
                 <dd className="mt-2 text-xs text-muted-foreground">{label}</dd>
               </div>
             ))}

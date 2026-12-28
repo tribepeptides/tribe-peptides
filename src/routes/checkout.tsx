@@ -186,7 +186,7 @@ function Checkout() {
                 );
               })}
             </div>
-            <p className="mt-5 border-t border-border pt-4 font-display text-xl">
+            <p className="mt-5 border-t border-border pt-4 font-display text-xl font-semibold tracking-tight">
               {missing ? "Contact to order — some prices are not set yet" : `Total ${formatUsd(total)} USD`}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">

@@ -87,7 +87,7 @@ function Cart() {
       </div>
       {cart.items.length ? (
         <div className="mt-8">
-          <p className="font-display text-2xl">{missing ? "Contact to order — some prices are not set yet" : `Total ${formatUsd(total)} USD`}</p>
+          <p className="font-display text-2xl font-semibold tracking-tight">{missing ? "Contact to order — some prices are not set yet" : `Total ${formatUsd(total)} USD`}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild>
               <Link to="/checkout">

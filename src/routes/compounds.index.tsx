@@ -50,7 +50,7 @@ function CompoundsIndex() {
             <span className="hero-eyebrow-rule" aria-hidden="true" />
             Catalog · Research Use Only
           </p>
-          <h1 className="mt-6 max-w-3xl text-[2.4rem] leading-[1.08] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+          <h1 className="mt-6 max-w-3xl text-[2.4rem] leading-[1.08] tracking-[-0.01em] text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
             Research Compounds
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-[1.7] text-muted-foreground md:text-lg">
