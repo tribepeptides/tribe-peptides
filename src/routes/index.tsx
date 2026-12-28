@@ -273,7 +273,7 @@ function Home() {
           </div>
           <dl className="grid grid-cols-2 gap-6 self-center">
             {[
-              ["≥ 98%", "Minimum HPLC purity"],
+              ["≥ 99%", "Minimum HPLC purity"],
               ["100%", "Lots shipped with a COA"],
               ["5 yrs", "Documentation retention"],
               ["24 h", "Verified order processing"],

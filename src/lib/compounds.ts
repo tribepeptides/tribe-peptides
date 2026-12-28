@@ -130,7 +130,7 @@ export const compounds: Compound[] = [
     category: "Copper Peptide",
     summary:
       "Copper tripeptide complex used in extracellular matrix and fibroblast research models.",
-    purity: "≥ 98% (HPLC)",
+    purity: "≥ 99% (HPLC)",
     presentation: "100 mg lyophilized powder, sealed glass vial",
     storage: "Store at -20 °C, protect from light and moisture",
     molecularWeight: "403.9 g/mol",
@@ -148,7 +148,7 @@ export const compounds: Compound[] = [
     category: "Peptide",
     summary:
       "Heptapeptide ACTH fragment analogue studied in neurochemical laboratory research.",
-    purity: "≥ 98% (HPLC)",
+    purity: "≥ 99% (HPLC)",
     presentation: "10 mg lyophilized powder, sealed glass vial",
     storage: "Store at -20 °C, protect from light and moisture",
     molecularWeight: "813.9 g/mol",
