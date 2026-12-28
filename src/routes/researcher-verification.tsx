@@ -3,7 +3,6 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 
-import { PageHeader } from "@/components/site/PageHeader";
 import { useAuthSession } from "@/lib/use-auth-session";
 import { countries } from "@/lib/countries";
 import { getResearcherStatus, submitResearcherVerification } from "@/lib/researcher.functions";
@@ -86,13 +85,7 @@ function ResearcherVerification() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Researcher Verification"
-        title="Verification for qualified researchers"
-        description="We supply research compounds only to verified laboratories, institutions and independent researchers. Verification is completed once and applies to all future orders."
-      />
-
-      <section className="mx-auto grid max-w-7xl gap-12 px-4 py-14 md:grid-cols-[1fr_320px] md:px-8">
+      <section className="mx-auto grid max-w-7xl gap-12 px-4 py-14 md:grid-cols-[1fr_320px] md:px-8 md:py-16">
         {!ready ? null : !session ? (
           <div className="rounded-sm border border-border/60 bg-card p-6">
             <h2 className="font-display text-xl text-foreground">Sign in to continue</h2>
