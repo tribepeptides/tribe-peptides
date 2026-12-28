@@ -178,10 +178,10 @@ function Home() {
           <div>
             <p className="eyebrow text-primary">Researcher Access</p>
             <h2 className="mt-4 text-3xl leading-tight">
-              Verified accounts for laboratories, institutions and independent researchers
+              Account setup
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Ordering is limited to verified researchers. Submit your researcher
+              Ordering is limited to research use only. Submit your researcher
               details once and gain access to lot documentation, analytical results and
               batch tracking for every order you place.
             </p>
