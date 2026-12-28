@@ -387,56 +387,14 @@
   isolation: isolate;
 }
 
-.hero-vial-trio {
-  min-height: 24rem;
-  margin-inline: auto;
-}
-
-/* Source hero photos already frame each 3 mL vial at the same crop.
-   Keep every vial image at one shared size so the glass reads identical. */
-.hero-vial-trio .hero-vial {
-  width: 68%;
-  top: 3%;
-  opacity: 1;
-}
-
-.hero-vial {
-  position: absolute;
+.hero-vials-unified {
+  display: block;
+  width: 100%;
   height: auto;
-  max-width: none;
-  pointer-events: none;
-  /* Soft vial-shaped mask: keep the full glass and a little table contact,
-     and hide nearby photo props so the three bottles stay visually separate. */
-  -webkit-mask-image: radial-gradient(
-    ellipse 18.5% 41% at 50% 56.5%,
-    #000 68%,
-    rgb(0 0 0 / 0.88) 82%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 18.5% 41% at 50% 56.5%,
-    #000 68%,
-    rgb(0 0 0 / 0.88) 82%,
-    transparent 100%
-  );
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-.hero-vial-center {
-  left: 50%;
-  z-index: 3;
-  transform: translateX(-50%);
-}
-
-.hero-vial-left {
-  left: 1%;
-  z-index: 1;
-}
-
-.hero-vial-right {
-  right: 1%;
-  z-index: 2;
+  border-radius: 0.375rem;
+  box-shadow:
+    0 25px 50px -12px rgb(0 0 0 / 0.55),
+    0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent);
 }
 
 @media (max-width: 1023px) {
@@ -451,31 +409,6 @@
 
   .hero-eyebrow {
     letter-spacing: 0.12em;
-  }
-
-  .hero-vial-trio {
-    min-height: 15.75rem;
-    max-width: 23.5rem;
-    margin-top: 0;
-  }
-
-  .hero-vial-trio .hero-vial {
-    width: 64%;
-    top: 4%;
-  }
-
-  .hero-vial-left {
-    left: 0;
-  }
-
-  .hero-vial-right {
-    right: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-vial-trio {
-    min-height: 34rem;
   }
 }
 

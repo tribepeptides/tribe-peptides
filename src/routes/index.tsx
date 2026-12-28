@@ -8,9 +8,7 @@ import {
   Mountain,
 } from "lucide-react";
 
-import heroVial from "@/assets/vial-tb-500-hero.jpg";
-import heroVialLeft from "@/assets/vial-bpc-157-hero.jpg";
-import heroVialRight from "@/assets/vial-ipamorelin-hero.jpg";
+import heroVialsUnified from "@/assets/hero-vials-unified.jpg";
 import salmon from "@/assets/salmon-emblem.png";
 import { compounds } from "@/lib/compounds";
 import { TribalDivider } from "@/components/site/TribalDivider";
@@ -117,27 +115,13 @@ function Home() {
             </ul>
           </div>
 
-          <div className="hero-vial-stage hero-vial-trio relative order-first mx-auto w-full max-w-[36rem] lg:order-last lg:max-w-none">
+          <div className="hero-vial-stage relative order-first mx-auto w-full max-w-[36rem] lg:order-last lg:max-w-none">
             <img
-              src={heroVialLeft}
-              alt="BPC-157 10 mg research vial turned to show the salmon emblem and TRIBE mark"
-              width={1024}
-              height={1024}
-              className="hero-vial hero-vial-left"
-            />
-            <img
-              src={heroVial}
-              alt="TB-500 10 mg research vial with the kraft label showing the compound name and strength"
-              width={1024}
-              height={1024}
-              className="hero-vial hero-vial-center"
-            />
-            <img
-              src={heroVialRight}
-              alt="Ipamorelin research vial turned to show the compound name and strength on the right side of the kraft label"
-              width={1024}
-              height={1024}
-              className="hero-vial hero-vial-right"
+              src={heroVialsUnified}
+              alt="Three identical Tribe Peptide Research 3 mL vials on a dark slate surface"
+              width={1152}
+              height={864}
+              className="hero-vials-unified"
             />
           </div>
         </div>
