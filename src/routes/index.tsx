@@ -174,34 +174,8 @@ function Home() {
       <TribalDivider emblem />
 
       <section className="border-t border-border/70">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-2 md:px-8">
-          <div>
-            <p className="eyebrow text-primary">Researcher Access</p>
-            <h2 className="mt-4 text-3xl leading-tight">
-              Account setup
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Ordering is limited to research use only. Submit your researcher
-              details once and gain access to lot documentation, analytical results and
-              batch tracking for every order you place.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-4">
-              <Link
-                to="/researcher-verification"
-                className="inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-3 text-xs font-semibold tracking-[0.15em] text-primary-foreground uppercase"
-              >
-                Start verification
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/resources"
-                className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 text-xs font-semibold tracking-[0.15em] uppercase text-foreground"
-              >
-                Research resources
-              </Link>
-            </div>
-          </div>
-          <dl className="grid grid-cols-2 gap-6 self-center">
+        <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
+          <dl className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {[
               ["≥ 99%", "Minimum HPLC purity"],
               ["100%", "Lots with a COA online"],
