@@ -15,8 +15,7 @@ import { reportRuntimeError } from "../lib/error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteEntryGate } from "@/components/site/SiteEntryGate";
-import { supabase } from "@/integrations/supabase/client";
-import { takeAuthReturn } from "@/lib/auth-return";
+import { subscribeAuthChanged } from "@/lib/auth-client";
 
 function NotFoundComponent() {
   return (
@@ -139,16 +138,10 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    const subscription = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
-      if (event === "SIGNED_IN") {
-        const target = takeAuthReturn();
-        if (target) router.navigate({ to: target });
-      }
+    return subscribeAuthChanged(() => {
+      void router.invalidate();
+      void queryClient.invalidateQueries();
     });
-    return () => subscription.data.subscription.unsubscribe();
   }, [router, queryClient]);
 
   return (

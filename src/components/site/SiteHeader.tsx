@@ -19,11 +19,11 @@ const nav = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const { session, ready } = useAuthSession();
+  const { user, ready } = useAuthSession();
   const cart = useCart();
   const cartCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
-  const accountLink = ready && session ? "/researcher-account" : "/researcher-login";
-  const accountLabel = ready && session ? "My Account" : "Researcher Login";
+  const accountLink = ready && user ? "/researcher-account" : "/researcher-login";
+  const accountLabel = ready && user ? "My Account" : "Researcher Login";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 surface-deep backdrop-blur">

@@ -1,36 +1,35 @@
 import { useEffect, useState } from "react";
-import type { Session } from "@supabase/supabase-js";
 
-import { supabase } from "@/integrations/supabase/client";
+import { fetchCurrentUser, subscribeAuthChanged, type ResearcherUser } from "@/lib/auth-client";
 
 /**
- * Reads the signed-in researcher session in the browser. The session lives in
- * browser storage, so this stays out of server rendering and only fills in after
- * hydration.
+ * Reads the signed-in researcher session from the HTTP-only cookie via /api/auth/me.
+ * The lookup stays in the browser so server rendering does not flash a signed-in header.
  */
 export function useAuthSession() {
-  const [session, setSession] = useState<Session | null>(null);
+  const [user, setUser] = useState<ResearcherUser | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let active = true;
 
-    supabase.auth.getSession().then(({ data }) => {
+    async function load() {
+      const next = await fetchCurrentUser().catch(() => null);
       if (!active) return;
-      setSession(data.session);
+      setUser(next);
       setReady(true);
-    });
+    }
 
-    const subscription = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      setReady(true);
+    void load();
+    const unsubscribe = subscribeAuthChanged(() => {
+      void load();
     });
 
     return () => {
       active = false;
-      subscription.data.subscription.unsubscribe();
+      unsubscribe();
     };
   }, []);
 
-  return { session, ready };
+  return { user, session: user ? { user } : null, ready };
 }

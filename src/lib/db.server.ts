@@ -1,3 +1,6 @@
+import { copyFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { readdir, readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
@@ -26,8 +29,20 @@ export async function sql<T = Record<string, unknown>>(
   return (await (await cache.dbLocal).query<T>(text, params)).rows;
 }
 
+async function ensureBundledPgliteAssets() {
+  const destDir = join(process.cwd(), ".output/server/_libs");
+  const srcDir = join(process.cwd(), "node_modules/@electric-sql/pglite/dist");
+  if (!existsSync(destDir) || !existsSync(srcDir)) return;
+  for (const file of ["pglite.data", "pglite.wasm", "initdb.wasm"]) {
+    const dest = join(destDir, file);
+    if (!existsSync(dest)) await copyFile(join(srcDir, file), dest);
+  }
+}
+
 async function startLocal(): Promise<PGlite> {
-  const db = new PGlite(process.env.NODE_ENV === "production" ? undefined : ".pglite");
+  await ensureBundledPgliteAssets();
+  const persistLocal = process.env.npm_lifecycle_event !== "test";
+  const db = new PGlite(persistLocal ? ".pglite" : undefined);
   try {
     await db.exec("create table if not exists schema_migrations (name text primary key)");
     const done = new Set(

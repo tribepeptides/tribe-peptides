@@ -8,6 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { PaymentNote } from "@/components/site/PaymentNote";
+import { SignInToContinue } from "@/components/site/SignInToContinue";
+import { logoutAccount } from "@/lib/auth-client";
+import { checkoutGate } from "@/lib/checkout-gate";
+import { useAuthSession } from "@/lib/use-auth-session";
 import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
 import { compounds } from "@/lib/compounds";
@@ -37,6 +41,7 @@ export const Route = createFileRoute("/checkout")({
 
 function Checkout() {
   const cart = useCart();
+  const { user, ready } = useAuthSession();
   const submit = useServerFn(startCaravelCheckout);
   const [confirmed, setConfirmed] = useState(false);
   const [requestKey, setRequestKey] = useState("");
@@ -48,6 +53,7 @@ function Checkout() {
   });
   const missing = cart.items.some((item) => !priceCents[item.slug]);
   const total = missing ? 0 : cart.items.reduce((sum, item) => sum + (priceCents[item.slug] ?? 0) * item.quantity, 0);
+  const gate = checkoutGate(ready, Boolean(user));
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,6 +71,10 @@ function Checkout() {
     });
   }
 
+  async function handleSignOut() {
+    await logoutAccount();
+  }
+
   if (!orderingEnabled) {
     return (
       <section className="mx-auto max-w-3xl px-5 py-20">
@@ -80,6 +90,25 @@ function Checkout() {
     );
   }
 
+  if (gate === "loading") {
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-14 md:px-8 md:py-16">
+        <p className="text-sm text-muted-foreground">Checking your researcher account…</p>
+      </section>
+    );
+  }
+
+  if (gate === "sign-in") {
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-14 md:px-8 md:py-16">
+        <SignInToContinue
+          copy="Ordering is limited to research use only. Sign in or create a researcher account to continue to checkout."
+          redirectTo="/checkout"
+        />
+      </section>
+    );
+  }
+
   return (
     <section className="mx-auto max-w-5xl px-4 py-14 md:px-8">
       <p className="eyebrow text-primary">Tribe · Checkout</p>
@@ -87,6 +116,15 @@ function Checkout() {
       <p className="mt-4 text-muted-foreground">
         Review your order, then pay with card, Apple Pay, Google Pay, or crypto on the secure Caravel Pay page.
       </p>
+      {user ? (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Signed in as {user.email}
+          {" · "}
+          <button type="button" onClick={() => void handleSignOut()} className="text-primary underline-offset-4 hover:underline">
+            Sign out
+          </button>
+        </p>
+      ) : null}
       <PaymentNote />
       {!cart.items.length ? (
         <Button asChild variant="outline" className="mt-8">
@@ -97,11 +135,11 @@ function Checkout() {
           <form onSubmit={send} className="space-y-5">
             <label className="block space-y-2 text-sm">
               Full name
-              <Input name="name" required maxLength={150} autoComplete="name" />
+              <Input name="name" required maxLength={150} autoComplete="name" defaultValue={user?.fullName ?? ""} />
             </label>
             <label className="block space-y-2 text-sm">
               Email
-              <Input name="email" type="email" required maxLength={200} autoComplete="email" />
+              <Input name="email" type="email" required maxLength={200} autoComplete="email" defaultValue={user?.email ?? ""} />
             </label>
             <label className="block space-y-2 text-sm">
               Shipping address
