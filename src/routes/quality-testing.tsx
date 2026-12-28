@@ -43,7 +43,7 @@ const steps = [
   {
     step: "04",
     title: "Release and tracking",
-    body: "A lot-specific certificate of analysis is issued at release, and each shipment is traceable from production through delivery.",
+    body: "A lot-specific certificate of analysis is published online in our COA Library at release, and each shipment is traceable from production through delivery.",
   },
 ];
 
@@ -62,7 +62,7 @@ function QualityTesting() {
       <PageHeader
         eyebrow="Quality & Testing"
         title="Documented from synthesis to delivery"
-        description="We publish what we measure. Each lot carries its own analytical record so your laboratory can qualify the material before it enters a study."
+        description="We publish what we measure. Each lot has its own analytical record available online so your laboratory can qualify the material before it enters a study."
       />
 
       <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">

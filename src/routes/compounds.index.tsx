@@ -19,13 +19,13 @@ export const Route = createFileRoute("/compounds/")({
       {
         name: "description",
         content:
-          "Browse the Tribe Peptide Research catalog of research peptides and compounds, each supplied with lot-specific analytical documentation.",
+          "Browse the Tribe Peptide Research catalog of research peptides and compounds, with lot-specific analytical documentation available online.",
       },
       { property: "og:title", content: "Research Compounds — Tribe Peptide Research" },
       {
         property: "og:description",
         content:
-          "Browse the catalog of research peptides and compounds, each supplied with lot-specific analytical documentation.",
+          "Browse the catalog of research peptides and compounds, with lot-specific analytical documentation available online.",
       },
     ],
   }),
@@ -54,8 +54,8 @@ function CompoundsIndex() {
             Research Compounds
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-[1.7] text-muted-foreground md:text-lg">
-            Every compound is released with a lot-specific certificate of analysis
-            and independent analytical records, for qualified laboratory research
+            Lot-specific certificates of analysis and independent analytical records
+            are available online for every compound, for qualified laboratory research
             use only.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">

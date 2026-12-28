@@ -50,8 +50,8 @@ function About() {
           <p>
             Our answer is documentation-first supply. Each compound is produced under
             controlled synthesis, screened in-house, verified by independent laboratories
-            and released with a lot-specific certificate of analysis. Batch records follow
-            each shipment from production to delivery.
+            and each lot has a certificate of analysis available online in our COA Library.
+            Batch records follow each shipment from production to delivery.
           </p>
           <p>
             The salmon in our mark is a symbol of resilience, precision and purpose. It

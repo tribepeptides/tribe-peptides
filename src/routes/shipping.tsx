@@ -36,7 +36,7 @@ const sections = [
   ],
   [
     "Batch tracking",
-    "Product specific lot numbers and COAs provided.",
+    "Each vial is labeled with its product-specific lot number. Certificates of analysis are available online in our COA Library.",
   ],
   [
     "Delivery and delays",

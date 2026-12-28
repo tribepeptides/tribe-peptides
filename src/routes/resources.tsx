@@ -36,7 +36,7 @@ const guides = [
   },
   {
     title: "Documentation",
-    body: "Every shipment includes the lot number, certificate of analysis and third-party analytical summary. Retain these with your study records.",
+    body: "Each vial is labeled with its lot number. The certificate of analysis and third-party analytical summary are available online in our COA Library. Retain those records with your study files.",
   },
 ];
 

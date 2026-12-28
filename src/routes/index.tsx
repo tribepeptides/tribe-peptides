@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "High-quality research peptides and compounds with lot-specific documentation, for qualified laboratory research use only.",
+          "High-quality research peptides and compounds with lot-specific documentation available online, for qualified laboratory research use only.",
       },
       {
         property: "og:title",
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "High-quality research peptides and compounds with lot-specific documentation, for qualified laboratory research use only.",
+          "High-quality research peptides and compounds with lot-specific documentation available online, for qualified laboratory research use only.",
       },
     ],
   }),
@@ -54,8 +54,8 @@ function Home() {
             </h1>
             <p className="mt-6 max-w-lg text-base leading-[1.7] text-muted-foreground md:text-lg">
               Independent third-party COA verification and lot-specific purity records
-              accompany every lyophilized research compound, for qualified laboratory
-              research use only.
+              are available online for our lyophilized research compounds, for qualified
+              laboratory research use only.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
@@ -204,7 +204,7 @@ function Home() {
           <dl className="grid grid-cols-2 gap-6 self-center">
             {[
               ["≥ 99%", "Minimum HPLC purity"],
-              ["100%", "Lots shipped with a COA"],
+              ["100%", "Lots with a COA online"],
               ["5 yrs", "Documentation retention"],
               ["24 h", "Verified order processing"],
             ].map(([value, label]) => (

@@ -82,7 +82,7 @@ export const compounds: Compound[] = [
     molecularWeight: "1419.5 g/mol",
     casNumber: "137525-51-0",
     notes: [
-      "Lot-specific certificate of analysis included with every vial.",
+      "Lot-specific certificates of analysis are available online in our COA Library.",
       "Third-party HPLC and mass spectrometry results available on request.",
     ],
   },
@@ -101,7 +101,7 @@ export const compounds: Compound[] = [
     casNumber: "77591-33-4",
     notes: [
       "Manufactured under documented solid-phase synthesis controls.",
-      "Reconstitution guidance supplied in the accompanying lot documentation.",
+      "Reconstitution guidance is available in the lot documentation on our site.",
     ],
   },
   {
@@ -175,7 +175,7 @@ export const compounds: Compound[] = [
     storage: "",
     molecularWeight: "",
     casNumber: "",
-    notes: ["Product specific lot numbers and COAs provided."],
+    notes: ["Lot-specific certificates of analysis are available online in our COA Library."],
     };
   }),
 ];

@@ -39,7 +39,7 @@ const sections = [
   ],
   [
     "Documentation",
-    "Each lot ships with a certificate of analysis. Analytical values describe the tested lot and are not a warranty of suitability for any particular study design.",
+    "Certificates of analysis for each lot are available online in our COA Library. Analytical values describe the tested lot and are not a warranty of suitability for any particular study design.",
   ],
   [
     "Limitation of liability",
