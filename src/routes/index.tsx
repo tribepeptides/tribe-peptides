@@ -78,8 +78,8 @@ function Home() {
   return (
     <>
       <section className="hero-editorial relative isolate overflow-hidden">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-14 md:px-8 md:py-16 lg:grid-cols-[minmax(22rem,1fr)_minmax(0,1.05fr)] lg:gap-6 lg:py-20 xl:gap-10">
-          <div className="relative z-10 max-w-xl lg:max-w-none lg:pr-4">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-4 pt-6 pb-12 md:gap-8 md:px-8 md:py-16 lg:grid-cols-[minmax(22rem,1fr)_minmax(0,1.05fr)] lg:gap-6 lg:py-20 xl:gap-10">
+          <div className="relative z-10 order-last max-w-xl lg:order-first lg:max-w-none lg:pr-4">
             <p className="hero-eyebrow">
               <span className="hero-eyebrow-rule" aria-hidden="true" />
               Independently Tested · Research Use Only
@@ -117,7 +117,7 @@ function Home() {
             </ul>
           </div>
 
-          <div className="hero-vial-stage hero-vial-trio relative mx-auto w-full max-w-[36rem] lg:max-w-none">
+          <div className="hero-vial-stage hero-vial-trio relative order-first mx-auto w-full max-w-[36rem] lg:order-last lg:max-w-none">
             <img
               src={heroVialLeft}
               alt="BPC-157 10 mg research vial turned to show the salmon emblem and TRIBE mark"
