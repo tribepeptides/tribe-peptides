@@ -391,14 +391,60 @@
   isolation: isolate;
 }
 
-.hero-vials-unified {
-  display: block;
-  width: 100%;
+.hero-vial-trio {
+  aspect-ratio: 1.12 / 1;
+  overflow: hidden;
+}
+
+.hero-vial-trio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 42% 32% at 50% 57%,
+    color-mix(in oklab, var(--vial-shadow) 65%, transparent),
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.hero-vial-trio .hero-vial {
+  position: absolute;
+  width: 128%;
   height: auto;
-  border-radius: 0.375rem;
-  box-shadow:
-    0 25px 50px -12px rgb(0 0 0 / 0.55),
-    0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent);
+  max-width: none;
+  pointer-events: none;
+  clip-path: polygon(
+      42% 23.6%, 46% 23.2%, 54% 23.2%, 58% 23.6%,
+      59.8% 24.4%, 60.4% 25.6%, 60.4% 31.2%,
+      59.2% 32.6%, 57.7% 33.2%, 57.7% 36.5%,
+      58.6% 37.7%, 60.2% 39.1%, 60.9% 41%,
+      61% 72.8%, 60.7% 74.3%, 59.6% 75.3%,
+      57.5% 76%, 53.5% 76.5%, 48% 76.5%,
+      43.5% 76%, 41% 75.3%, 39.7% 74.3%,
+      39.2% 72.8%, 39.1% 41%, 39.8% 39.1%,
+      41.3% 37.7%, 42.3% 36.5%, 42.3% 33.2%,
+      40.8% 32.6%, 39.7% 31.2%, 39.7% 25.6%,
+      40.4% 24.4%
+    );
+}
+
+.hero-vial-trio .hero-vial-center {
+  left: -14%;
+  top: -17%;
+  z-index: 3;
+}
+
+.hero-vial-trio .hero-vial-left {
+  left: -47%;
+  top: -30%;
+  z-index: 1;
+}
+
+.hero-vial-trio .hero-vial-right {
+  left: 19%;
+  top: -30%;
+  z-index: 2;
 }
 
 @media (max-width: 1023px) {
