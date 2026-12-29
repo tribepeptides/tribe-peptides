@@ -17,6 +17,14 @@ export function signOrderAlert(secret: string, body: string, timestamp = Math.fl
   return `t=${timestamp},v1=${v1}`;
 }
 
+export function orderAlertHeaders(secret: string, body: string): Record<string, string> {
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${secret}`,
+    "X-Tribe-Signature": signOrderAlert(secret, body),
+  };
+}
+
 export async function postSignedOrderAlert(payload: unknown): Promise<void> {
   const url = process.env.ORDER_ALERT_WEBHOOK_URL?.trim() ?? "";
   const secret = process.env.ORDER_ALERT_WEBHOOK_SECRET?.trim() ?? "";
@@ -26,10 +34,7 @@ export async function postSignedOrderAlert(payload: unknown): Promise<void> {
   const body = JSON.stringify(payload);
   const response = await fetch(url, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Tribe-Signature": signOrderAlert(secret, body),
-    },
+    headers: orderAlertHeaders(secret, body),
     body,
     signal: AbortSignal.timeout(ALERT_TIMEOUT_MS),
   });
