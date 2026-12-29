@@ -25,6 +25,7 @@ export const priceCents: Record<string, number> = {
   "5-amino-1mq": 3500,
   kpv: 2000,
   oxytocin: 4500,
+  cerebrolysin: 4999,
 };
 
 export function cartTotalCents(items: { slug: string; quantity: number }[], prices: Record<string, number> = priceCents) {
