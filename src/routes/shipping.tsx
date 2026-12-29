@@ -27,6 +27,10 @@ export const Route = createFileRoute("/shipping")({
 
 const sections = [
   [
+    "Shipping rate",
+    "$12.00 flat-rate shipping applies to all orders at checkout.",
+  ],
+  [
     "Processing",
     "Verified orders are typically prepared for dispatch within one business day. Orders awaiting verification are held until the account is approved.",
   ],

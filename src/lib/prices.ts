@@ -30,6 +30,8 @@ export const priceCents: Record<string, number> = {
   pinealon: 4999,
 };
 
+export const FLAT_SHIPPING_CENTS = 1200;
+
 export function cartTotalCents(items: { slug: string; quantity: number }[], prices: Record<string, number> = priceCents) {
   return items.reduce((sum, item) => {
     const price = prices[item.slug];
@@ -37,4 +39,10 @@ export function cartTotalCents(items: { slug: string; quantity: number }[], pric
     return sum + price * item.quantity;
   }, 0);
 }
+
+export function orderTotalCents(items: { slug: string; quantity: number }[], prices: Record<string, number> = priceCents) {
+  if (!items.length) throw new Error("Add at least one product before checkout.");
+  return cartTotalCents(items, prices) + FLAT_SHIPPING_CENTS;
+}
+
 export const formatUsd = (cents: number) => `$${(cents / 100).toFixed(2)}`;

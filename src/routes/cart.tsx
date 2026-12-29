@@ -6,7 +6,7 @@ import { PaymentNote } from "@/components/site/PaymentNote";
 import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
 import { compounds } from "@/lib/compounds";
-import { formatUsd, priceCents } from "@/lib/prices";
+import { FLAT_SHIPPING_CENTS, cartTotalCents, formatUsd, orderTotalCents, priceCents } from "@/lib/prices";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -25,7 +25,9 @@ export const Route = createFileRoute("/cart")({
 function Cart() {
   const cart = useCart();
   const missing = cart.items.some((item) => !priceCents[item.slug]);
-  const total = missing ? 0 : cart.items.reduce((sum, item) => sum + (priceCents[item.slug] ?? 0) * item.quantity, 0);
+  const priced = cart.items.length > 0 && !missing;
+  const subtotal = priced ? cartTotalCents(cart.items) : 0;
+  const total = priced ? orderTotalCents(cart.items) : 0;
 
   if (!orderingEnabled) {
     return (
@@ -87,7 +89,24 @@ function Cart() {
       </div>
       {cart.items.length ? (
         <div className="mt-8">
-          <p className="font-display text-2xl font-semibold tracking-tight">{missing ? "Contact to order — some prices are not set yet" : `Total ${formatUsd(total)} USD`}</p>
+          {missing ? (
+            <p className="font-display text-2xl font-semibold tracking-tight">Contact to order — some prices are not set yet</p>
+          ) : (
+            <dl className="space-y-2 font-display font-semibold tracking-tight">
+              <div className="flex items-baseline justify-between gap-4 text-base">
+                <dt>Subtotal</dt>
+                <dd>{formatUsd(subtotal)} USD</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 text-base">
+                <dt>Flat-rate shipping</dt>
+                <dd>{formatUsd(FLAT_SHIPPING_CENTS)}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 text-2xl">
+                <dt>Total</dt>
+                <dd>{formatUsd(total)} USD</dd>
+              </div>
+            </dl>
+          )}
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild>
               <Link to="/checkout">

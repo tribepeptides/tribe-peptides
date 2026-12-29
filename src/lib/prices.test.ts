@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { priceCents, cartTotalCents } from "./prices";
+import { priceCents, cartTotalCents, orderTotalCents, FLAT_SHIPPING_CENTS } from "./prices";
 
 for (const [slug, cents] of Object.entries({
   "bpc-157": 2500, "tb-500": 2500, ipamorelin: 2500, "ghk-cu": 3500,
@@ -18,4 +18,14 @@ test("a removed or unpriced product cannot be totaled", () => {
 });
 test("confirmed prices determine totals", () => {
   assert.equal(cartTotalCents([{ slug: "r3", quantity: 2 }, { slug: "bpc-157", quantity: 1 }]), 26500);
+});
+test("flat-rate shipping is $12.00", () => {
+  assert.equal(FLAT_SHIPPING_CENTS, 1200);
+});
+test("order total adds $12.00 flat-rate shipping to the subtotal", () => {
+  const items = [{ slug: "r3", quantity: 2 }, { slug: "bpc-157", quantity: 1 }];
+  assert.equal(orderTotalCents(items), 26500 + 1200);
+});
+test("order total refuses an empty cart", () => {
+  assert.throws(() => orderTotalCents([]));
 });

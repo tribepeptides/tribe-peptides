@@ -3,14 +3,14 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requestSchema, requireOrderingOpen } from "@/lib/checkout-rules";
 import { compounds } from "@/lib/compounds";
-import { cartTotalCents, priceCents } from "@/lib/prices";
+import { orderTotalCents, priceCents } from "@/lib/prices";
 import { publicHttpsOrigin, safeCaravelCheckoutUrl, usdAmount } from "@/lib/caravel-origin";
 
 export const startCaravelCheckout = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => requestSchema.parse(input))
   .handler(async ({ data }) => {
     requireOrderingOpen();
-    const totalCents = cartTotalCents(data.items);
+    const totalCents = orderTotalCents(data.items);
     if (totalCents < 100) throw new Error("Orders must total at least $1.00.");
     const items = data.items.map((item) => {
       const compound = compounds.find((entry) => entry.slug === item.slug);

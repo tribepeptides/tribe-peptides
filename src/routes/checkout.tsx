@@ -15,7 +15,7 @@ import { useAuthSession } from "@/lib/use-auth-session";
 import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
 import { compounds } from "@/lib/compounds";
-import { priceCents, formatUsd } from "@/lib/prices";
+import { FLAT_SHIPPING_CENTS, cartTotalCents, formatUsd, orderTotalCents, priceCents } from "@/lib/prices";
 import { startCaravelCheckout } from "@/lib/checkout.functions";
 
 export const Route = createFileRoute("/checkout")({
@@ -52,7 +52,9 @@ function Checkout() {
     },
   });
   const missing = cart.items.some((item) => !priceCents[item.slug]);
-  const total = missing ? 0 : cart.items.reduce((sum, item) => sum + (priceCents[item.slug] ?? 0) * item.quantity, 0);
+  const priced = cart.items.length > 0 && !missing;
+  const subtotal = priced ? cartTotalCents(cart.items) : 0;
+  const total = priced ? orderTotalCents(cart.items) : 0;
   const gate = checkoutGate(ready, Boolean(user));
 
   async function send(event: FormEvent<HTMLFormElement>) {
@@ -186,9 +188,26 @@ function Checkout() {
                 );
               })}
             </div>
-            <p className="mt-5 border-t border-border pt-4 font-display text-xl font-semibold tracking-tight">
-              {missing ? "Contact to order — some prices are not set yet" : `Total ${formatUsd(total)} USD`}
-            </p>
+            {missing ? (
+              <p className="mt-5 border-t border-border pt-4 font-display text-xl font-semibold tracking-tight">
+                Contact to order — some prices are not set yet
+              </p>
+            ) : (
+              <dl className="mt-5 space-y-2 border-t border-border pt-4 font-display font-semibold tracking-tight">
+                <div className="flex items-baseline justify-between gap-4 text-sm">
+                  <dt>Subtotal</dt>
+                  <dd>{formatUsd(subtotal)} USD</dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 text-sm">
+                  <dt>Flat-rate shipping</dt>
+                  <dd>{formatUsd(FLAT_SHIPPING_CENTS)}</dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 pt-2 text-xl">
+                  <dt>Total</dt>
+                  <dd>{formatUsd(total)} USD</dd>
+                </div>
+              </dl>
+            )}
             <p className="mt-1 text-xs text-muted-foreground">
               You will choose card, Apple Pay, Google Pay, or crypto on the next page.
             </p>
