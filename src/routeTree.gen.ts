@@ -16,6 +16,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CoaRouteImport } from './routes/coa'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as OwnerDashboardRouteImport } from './routes/owner-dashboard'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QualityTestingRouteImport } from './routes/quality-testing'
 import { Route as ResearcherLoginRouteImport } from './routes/researcher-login'
@@ -25,7 +26,6 @@ import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAdminResearchersRouteImport } from './routes/_authenticated/admin-researchers'
-import { Route as AuthenticatedOwnerDashboardRouteImport } from './routes/_authenticated/owner-dashboard'
 import { Route as AuthenticatedResearcherAccountRouteImport } from './routes/_authenticated/researcher-account'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as CompoundsIndexRouteImport } from './routes/compounds.index'
@@ -69,6 +69,11 @@ const CoaRoute = CoaRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerDashboardRoute = OwnerDashboardRouteImport.update({
+  id: '/owner-dashboard',
+  path: '/owner-dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -115,12 +120,6 @@ const AuthenticatedAdminResearchersRoute =
   AuthenticatedAdminResearchersRouteImport.update({
     id: '/admin-researchers',
     path: '/admin-researchers',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedOwnerDashboardRoute =
-  AuthenticatedOwnerDashboardRouteImport.update({
-    id: '/owner-dashboard',
-    path: '/owner-dashboard',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedResearcherAccountRoute =
@@ -182,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRouteWithChildren
   '/coa': typeof CoaRoute
   '/contact': typeof ContactRoute
+  '/owner-dashboard': typeof OwnerDashboardRoute
   '/privacy': typeof PrivacyRoute
   '/quality-testing': typeof QualityTestingRoute
   '/researcher-login': typeof ResearcherLoginRoute
@@ -191,7 +191,6 @@ export interface FileRoutesByFullPath {
   '/shipping': typeof ShippingRoute
   '/terms': typeof TermsRoute
   '/admin-researchers': typeof AuthenticatedAdminResearchersRoute
-  '/owner-dashboard': typeof AuthenticatedOwnerDashboardRoute
   '/researcher-account': typeof AuthenticatedResearcherAccountRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/compounds/$slug': typeof CompoundsSlugRoute
@@ -210,6 +209,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRouteWithChildren
   '/coa': typeof CoaRoute
   '/contact': typeof ContactRoute
+  '/owner-dashboard': typeof OwnerDashboardRoute
   '/privacy': typeof PrivacyRoute
   '/quality-testing': typeof QualityTestingRoute
   '/researcher-login': typeof ResearcherLoginRoute
@@ -219,7 +219,6 @@ export interface FileRoutesByTo {
   '/shipping': typeof ShippingRoute
   '/terms': typeof TermsRoute
   '/admin-researchers': typeof AuthenticatedAdminResearchersRoute
-  '/owner-dashboard': typeof AuthenticatedOwnerDashboardRoute
   '/researcher-account': typeof AuthenticatedResearcherAccountRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/compounds/$slug': typeof CompoundsSlugRoute
@@ -240,6 +239,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRouteWithChildren
   '/coa': typeof CoaRoute
   '/contact': typeof ContactRoute
+  '/owner-dashboard': typeof OwnerDashboardRoute
   '/privacy': typeof PrivacyRoute
   '/quality-testing': typeof QualityTestingRoute
   '/researcher-login': typeof ResearcherLoginRoute
@@ -249,7 +249,6 @@ export interface FileRoutesById {
   '/shipping': typeof ShippingRoute
   '/terms': typeof TermsRoute
   '/_authenticated/admin-researchers': typeof AuthenticatedAdminResearchersRoute
-  '/_authenticated/owner-dashboard': typeof AuthenticatedOwnerDashboardRoute
   '/_authenticated/researcher-account': typeof AuthenticatedResearcherAccountRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/compounds/$slug': typeof CompoundsSlugRoute
@@ -270,6 +269,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/coa'
     | '/contact'
+    | '/owner-dashboard'
     | '/privacy'
     | '/quality-testing'
     | '/researcher-login'
@@ -279,7 +279,6 @@ export interface FileRouteTypes {
     | '/shipping'
     | '/terms'
     | '/admin-researchers'
-    | '/owner-dashboard'
     | '/researcher-account'
     | '/checkout/return'
     | '/compounds/$slug'
@@ -298,6 +297,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/coa'
     | '/contact'
+    | '/owner-dashboard'
     | '/privacy'
     | '/quality-testing'
     | '/researcher-login'
@@ -307,7 +307,6 @@ export interface FileRouteTypes {
     | '/shipping'
     | '/terms'
     | '/admin-researchers'
-    | '/owner-dashboard'
     | '/researcher-account'
     | '/checkout/return'
     | '/compounds/$slug'
@@ -327,6 +326,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/coa'
     | '/contact'
+    | '/owner-dashboard'
     | '/privacy'
     | '/quality-testing'
     | '/researcher-login'
@@ -336,7 +336,6 @@ export interface FileRouteTypes {
     | '/shipping'
     | '/terms'
     | '/_authenticated/admin-researchers'
-    | '/_authenticated/owner-dashboard'
     | '/_authenticated/researcher-account'
     | '/checkout/return'
     | '/compounds/$slug'
@@ -357,6 +356,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRouteWithChildren
   CoaRoute: typeof CoaRoute
   ContactRoute: typeof ContactRoute
+  OwnerDashboardRoute: typeof OwnerDashboardRoute
   PrivacyRoute: typeof PrivacyRoute
   QualityTestingRoute: typeof QualityTestingRoute
   ResearcherLoginRoute: typeof ResearcherLoginRoute
@@ -426,6 +426,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/owner-dashboard': {
+      id: '/owner-dashboard'
+      path: '/owner-dashboard'
+      fullPath: '/owner-dashboard'
+      preLoaderRoute: typeof OwnerDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -487,13 +494,6 @@ declare module '@tanstack/react-router' {
       path: '/admin-researchers'
       fullPath: '/admin-researchers'
       preLoaderRoute: typeof AuthenticatedAdminResearchersRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/owner-dashboard': {
-      id: '/_authenticated/owner-dashboard'
-      path: '/owner-dashboard'
-      fullPath: '/owner-dashboard'
-      preLoaderRoute: typeof AuthenticatedOwnerDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/researcher-account': {
@@ -571,13 +571,11 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminResearchersRoute: typeof AuthenticatedAdminResearchersRoute
-  AuthenticatedOwnerDashboardRoute: typeof AuthenticatedOwnerDashboardRoute
   AuthenticatedResearcherAccountRoute: typeof AuthenticatedResearcherAccountRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminResearchersRoute: AuthenticatedAdminResearchersRoute,
-  AuthenticatedOwnerDashboardRoute: AuthenticatedOwnerDashboardRoute,
   AuthenticatedResearcherAccountRoute: AuthenticatedResearcherAccountRoute,
 }
 
@@ -604,6 +602,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRouteWithChildren,
   CoaRoute: CoaRoute,
   ContactRoute: ContactRoute,
+  OwnerDashboardRoute: OwnerDashboardRoute,
   PrivacyRoute: PrivacyRoute,
   QualityTestingRoute: QualityTestingRoute,
   ResearcherLoginRoute: ResearcherLoginRoute,

@@ -1,44 +1,57 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { newOrderSchema, reviewOrderSchema, requireOwner } from "@/lib/order-rules";
+import { getRequest } from "@tanstack/react-start/server";
+import { z } from "zod";
 
-export const listOwnerOrders = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    if (role.error) throw new Error("Could not verify owner access.");
-    if (role.data !== true) return { allowed: false, orders: [] };
-    // Page through the Data API instead of silently truncating the owner's order history.
-    const orders = [];
-    for (let offset = 0; ; offset += 500) {
-      const result = await context.supabase.from("orders").select("*")
-        .order("created_at", { ascending: false }).order("id").range(offset, offset + 499);
-      if (result.error) throw new Error("Could not load orders. Please try again.");
-      orders.push(...result.data);
-      if (result.data.length < 500) break;
-    }
-    return { allowed: true, orders };
-  });
+const fulfillmentStatuses = ["new", "processing", "shipped", "delivered", "canceled"] as const;
 
-export const recordOwnerOrder = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => newOrderSchema.parse(input))
-  .handler(async ({ data, context }) => {
-    const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    requireOwner(!role.error && role.data === true);
-    const result = await context.supabase.from("orders").insert({ ...(({ ruo_acknowledged, ...rest }) => rest)(data), ruo_acknowledged_at: new Date().toISOString(), created_by: context.userId }).select("id").single();
-    if (result.error) throw new Error("Could not record the order. Please try again.");
-    return result.data;
-  });
+const reviewSchema = z.object({
+  id: z.string().uuid(),
+  fulfillment_status: z.enum(fulfillmentStatuses),
+  tracking_number: z.string().trim().max(200),
+  owner_note: z.string().trim().max(2000),
+});
+
+async function currentOwner() {
+  const { getSessionUser } = await import("@/lib/auth.server");
+  const { isOwnerEmail } = await import("@/lib/order-alerts.server");
+  const user = await getSessionUser(getRequest());
+  return user && isOwnerEmail(user.email) ? user : null;
+}
+
+export const listOwnerOrders = createServerFn({ method: "GET" }).handler(async () => {
+  const owner = await currentOwner();
+  if (!owner) return { allowed: false as const, orders: [] };
+  const { listOrdersNewestFirst } = await import("@/lib/orders.server");
+  return { allowed: true as const, orders: await listOrdersNewestFirst() };
+});
 
 export const reviewOwnerOrder = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => reviewOrderSchema.parse(input))
-  .handler(async ({ data, context }) => {
-    const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    requireOwner(!role.error && role.data === true);
-    const { id, ...changes } = data;
-    const result = await context.supabase.from("orders").update({ ...changes, updated_at: new Date().toISOString() }).eq("id", id).select("id").single();
-    if (result.error) throw new Error("Could not save the order review. Please try again.");
-    return result.data;
+  .inputValidator((input: unknown) => reviewSchema.parse(input))
+  .handler(async ({ data }) => {
+    const owner = await currentOwner();
+    if (!owner) throw new Error("Owner access required.");
+    const { updateOwnerOrder } = await import("@/lib/orders.server");
+    const saved = await updateOwnerOrder(data.id, {
+      fulfillment_status: data.fulfillment_status,
+      tracking_number: data.tracking_number,
+      owner_note: data.owner_note,
+    });
+    if (!saved) throw new Error("Could not save the order review. Please try again.");
+    return { id: saved.id };
   });
+
+export const sendTestOrderAlert = createServerFn({ method: "POST" }).handler(async () => {
+  const owner = await currentOwner();
+  if (!owner) throw new Error("Owner access required.");
+  try {
+    const { postSignedOrderAlert } = await import("@/lib/order-alerts.server");
+    await postSignedOrderAlert({
+      event: "ping",
+      test: true,
+      message: "Test order alert from mytribepeptides.com",
+    });
+    return { ok: true as const };
+  } catch (error) {
+    return { ok: false as const, error: error instanceof Error ? error.message : "Could not send the test alert." };
+  }
+});

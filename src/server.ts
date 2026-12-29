@@ -51,6 +51,10 @@ export default {
       await ensureResearcherAuthTables().catch((error: unknown) => {
         console.error("researcher auth tables", error instanceof Error ? error.message : "unknown");
       });
+      const { ensureOrdersColumns } = await import("./lib/orders.server");
+      await ensureOrdersColumns().catch((error: unknown) => {
+        console.error("order columns", error instanceof Error ? error.message : "unknown");
+      });
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

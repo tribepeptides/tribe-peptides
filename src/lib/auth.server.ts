@@ -123,6 +123,10 @@ async function createSession(accountId: string): Promise<string> {
   return token;
 }
 
+export async function getSessionUser(request: Request): Promise<ResearcherUser | null> {
+  return userFromRequest(request);
+}
+
 export async function userFromRequest(request: Request): Promise<ResearcherUser | null> {
   await ensureResearcherAuthTables();
   const token = readCookie(request, COOKIE_NAME);
