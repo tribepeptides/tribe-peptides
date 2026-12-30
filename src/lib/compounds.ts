@@ -182,3 +182,28 @@ export const compounds: Compound[] = [
 
 export const getCompound = (slug: string) =>
   compounds.find((compound) => compound.slug === slug);
+
+// Products using Levi's white-background studio photographs.
+const whiteStudioSlugs = new Set([
+  "bpc-157",
+  "tb-500",
+  "cjc-1295-no-dac",
+  "ipamorelin",
+  "ghk-cu",
+  "semax",
+  "klow",
+  "glow",
+  "t2",
+  "r3",
+  "nad",
+  "mots-c",
+  "tesamorelin",
+  "bpc-157-tb-500",
+  "glutathione",
+  "dsip",
+  "sermorelin",
+  "water",
+  "cerebrolysin",
+]);
+
+export const hasWhiteStudioImage = (slug: string) => whiteStudioSlugs.has(slug);

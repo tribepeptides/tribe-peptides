@@ -14,7 +14,7 @@ import { checkoutGate } from "@/lib/checkout-gate";
 import { useAuthSession } from "@/lib/use-auth-session";
 import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
-import { compounds } from "@/lib/compounds";
+import { compounds, hasWhiteStudioImage } from "@/lib/compounds";
 import { FLAT_SHIPPING_CENTS, cartTotalCents, formatUsd, orderTotalCents, priceCents } from "@/lib/prices";
 import { startCaravelCheckout } from "@/lib/checkout.functions";
 
@@ -173,7 +173,7 @@ function Checkout() {
                 return (
                   compound && (
                     <div key={item.slug} className="flex gap-3">
-                      <img src={compound.image} alt={compound.name} className="size-16 rounded-sm object-cover" />
+                      <img src={compound.image} alt={compound.name} className={hasWhiteStudioImage(compound.slug) ? "size-16 shrink-0 studio-vial-thumb" : "size-16 rounded-sm object-cover"} />
                       <div className="min-w-0 text-sm">
                         <p>{compound.name}</p>
                         <p className="mt-1 text-muted-foreground">Quantity: {item.quantity}</p>

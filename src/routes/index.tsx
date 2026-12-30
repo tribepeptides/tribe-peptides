@@ -1,11 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import heroVial from "@/assets/vial-tb-500-hero.jpg";
-import heroVialLeft from "@/assets/vial-bpc-157-hero.jpg";
-import heroVialRight from "@/assets/vial-ipamorelin-hero.jpg";
+import heroVials from "@/assets/hero-vials-studio.jpg";
 import salmon from "@/assets/salmon-emblem.png";
-import { compounds } from "@/lib/compounds";
+import { compounds, hasWhiteStudioImage } from "@/lib/compounds";
 import { TribalDivider } from "@/components/site/TribalDivider";
 
 const trustMarks = [
@@ -82,27 +80,14 @@ function Home() {
             </ul>
           </div>
 
-          <div className="hero-vial-stage hero-vial-trio relative order-first mx-auto w-full max-w-[36rem] lg:order-last lg:max-w-none">
+          <div className="hero-studio-stage relative order-first mx-auto w-full lg:order-last">
             <img
-              src={heroVialLeft}
-              alt="BPC-157 10 mg research vial with a curved kraft label"
-              width={1024}
-              height={1024}
-              className="hero-vial hero-vial-left"
-            />
-            <img
-              src={heroVial}
-              alt="TB-500 10 mg research vial with a curved kraft label showing the compound name and strength"
-              width={1024}
-              height={1024}
-              className="hero-vial hero-vial-center"
-            />
-            <img
-              src={heroVialRight}
-              alt="Ipamorelin 10 mg research vial with a curved kraft label"
-              width={1024}
-              height={1024}
-              className="hero-vial hero-vial-right"
+              src={heroVials}
+              alt="BPC-157, TB-500, and Ipamorelin research vials with curved kraft labels"
+              width={1344}
+              height={756}
+              fetchPriority="high"
+              className="hero-studio-photo"
             />
           </div>
         </div>
@@ -155,7 +140,11 @@ function Home() {
                     loading="lazy"
                     width={1024}
                     height={1024}
-                    className="aspect-square w-full object-cover"
+                    className={
+                      hasWhiteStudioImage(compound.slug)
+                        ? "studio-vial-card w-full bg-white object-contain"
+                        : "aspect-square w-full object-cover"
+                    }
                   />
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="text-base tracking-[0.12em] uppercase">{compound.name}</h3>
