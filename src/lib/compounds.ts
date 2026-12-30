@@ -204,6 +204,15 @@ const whiteStudioSlugs = new Set([
   "sermorelin",
   "water",
   "cerebrolysin",
+  "selank",
+  "pt-141",
+  "vip",
+  "cjc-ipamorelin",
+  "5-amino-1mq",
+  "kpv",
+  "oxytocin",
+  "pinealon",
+  "epitalon",
 ]);
 
 export const hasWhiteStudioImage = (slug: string) => whiteStudioSlugs.has(slug);
