@@ -6,7 +6,8 @@ import { PaymentNote } from "@/components/site/PaymentNote";
 import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
 import { compounds } from "@/lib/compounds";
-import { FLAT_SHIPPING_CENTS, cartTotalCents, formatUsd, orderTotalCents, priceCents } from "@/lib/prices";
+import { checkoutOrderTotals } from "@/lib/discounts";
+import { FLAT_SHIPPING_CENTS, formatUsd, priceCents } from "@/lib/prices";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -26,8 +27,10 @@ function Cart() {
   const cart = useCart();
   const missing = cart.items.some((item) => !priceCents[item.slug]);
   const priced = cart.items.length > 0 && !missing;
-  const subtotal = priced ? cartTotalCents(cart.items) : 0;
-  const total = priced ? orderTotalCents(cart.items) : 0;
+  const totals = priced ? checkoutOrderTotals(cart.items) : null;
+  const subtotal = totals?.subtotalCents ?? 0;
+  const discountCents = totals?.appliedDiscountCents ?? 0;
+  const total = totals?.totalCents ?? 0;
 
   if (!orderingEnabled) {
     return (
@@ -52,6 +55,11 @@ function Cart() {
         Pay with card, Apple Pay, Google Pay, or crypto. Totals are confirmed at checkout.
       </p>
       <PaymentNote />
+      {priced && totals ? (
+        <p role="status" className="mt-4 text-sm text-success">
+          {totals.bulkOfferMessage}. Water 3 mL does not count toward this offer.
+        </p>
+      ) : null}
       <div className="mt-8 divide-y divide-border border-y border-border">
         {cart.items.map((item) => {
           const compound = compounds.find((entry) => entry.slug === item.slug);
@@ -97,6 +105,12 @@ function Cart() {
                 <dt>Subtotal</dt>
                 <dd>{formatUsd(subtotal)} USD</dd>
               </div>
+              {totals?.appliedDiscountType === "bulk" ? (
+                <div className="flex items-baseline justify-between gap-4 text-base">
+                  <dt>Discount ({totals.appliedDiscountLabel})</dt>
+                  <dd>-{formatUsd(discountCents)}</dd>
+                </div>
+              ) : null}
               <div className="flex items-baseline justify-between gap-4 text-base">
                 <dt>Flat-rate shipping</dt>
                 <dd>{formatUsd(FLAT_SHIPPING_CENTS)}</dd>

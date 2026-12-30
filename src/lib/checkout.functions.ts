@@ -3,7 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requestSchema, requireOrderingOpen } from "@/lib/checkout-rules";
 import { compounds } from "@/lib/compounds";
-import { checkoutOrderTotals } from "@/lib/coupons";
+import { checkoutOrderTotals } from "@/lib/discounts";
 import { priceCents } from "@/lib/prices";
 import { publicHttpsOrigin, safeCaravelCheckoutUrl, usdAmount } from "@/lib/caravel-origin";
 
@@ -40,8 +40,9 @@ export const startCaravelCheckout = createServerFn({ method: "POST" })
         note: data.note,
         items,
         totalCents,
-        couponCode: totals.couponCode,
-        discountCents: totals.discountCents,
+        couponCode: totals.appliedCouponCode,
+        discountCents: totals.appliedDiscountCents,
+        discountLabel: totals.appliedDiscountLabel,
         test,
       });
     }

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkoutOrderTotals, discountCentsFor, lookupCoupon, normalizeCouponCode } from "./coupons";
+import { discountCentsFor, lookupCoupon, normalizeCouponCode } from "./coupons";
+import { checkoutOrderTotals } from "./discounts";
 import { FLAT_SHIPPING_CENTS, cartTotalCents, priceCents } from "./prices";
 
 test("FAMILY20 matches after trimming and uppercasing", () => {

@@ -93,7 +93,7 @@ function OwnerDashboard() {
   const orders = data.orders;
   const selected = orders.find((order) => order.id === selectedId);
   const filtered = orders.filter((order) => {
-    const haystack = `${orderRef(order)} ${order.customer_name} ${order.customer_email} ${order.tracking_number} ${order.coupon_code ?? ""} ${JSON.stringify(order.items)}`.toLowerCase();
+    const haystack = `${orderRef(order)} ${order.customer_name} ${order.customer_email} ${order.tracking_number} ${order.coupon_code ?? ""} ${order.discount_label ?? ""} ${JSON.stringify(order.items)}`.toLowerCase();
     return (status === "all" || order.fulfillment_status === status) && haystack.includes(search.toLowerCase());
   });
 
@@ -197,9 +197,9 @@ function OwnerDashboard() {
                   <td className="whitespace-nowrap px-4 py-4 font-display tabular-nums">
                     {formatUsd(order.total_cents)}
                     <span className="ml-1 text-xs text-muted-foreground">{order.currency}</span>
-                    {order.coupon_code ? (
+                    {order.discount_cents > 0 ? (
                       <p className="mt-1 text-xs font-sans font-normal text-muted-foreground">
-                        {order.coupon_code} · −{formatUsd(order.discount_cents)}
+                        {order.discount_label ?? order.coupon_code ?? "Discount"} · −{formatUsd(order.discount_cents)}
                       </p>
                     ) : null}
                   </td>
@@ -251,8 +251,8 @@ function OwnerDashboard() {
               <DialogDescription>
                 {selected.created_at ? new Date(selected.created_at).toLocaleString() : "Order"} ·{" "}
                 {formatUsd(selected.total_cents)} {selected.currency}
-                {selected.coupon_code
-                  ? ` · ${selected.coupon_code} (−${formatUsd(selected.discount_cents)})`
+                {selected.discount_cents > 0
+                  ? ` · ${selected.discount_label ?? selected.coupon_code ?? "Discount"} (−${formatUsd(selected.discount_cents)})`
                   : ""}
               </DialogDescription>
               <OrderReview
@@ -342,9 +342,10 @@ function OrderReview({
           </div>
         ))}
       </div>
-      {order.coupon_code ? (
+      {order.discount_cents > 0 ? (
         <p className="text-sm">
-          Coupon {order.coupon_code}: −{formatUsd(order.discount_cents)}
+          {order.discount_label ?? (order.coupon_code ? `Coupon ${order.coupon_code}` : "Discount")}: −
+          {formatUsd(order.discount_cents)}
         </p>
       ) : null}
       <p className="text-sm font-semibold">Total {formatUsd(order.total_cents)} {order.currency}</p>

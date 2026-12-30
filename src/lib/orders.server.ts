@@ -14,6 +14,7 @@ export type OrderRecord = {
   total_cents: number;
   coupon_code: string | null;
   discount_cents: number;
+  discount_label: string | null;
   currency: string;
   status: string;
   fulfillment_status: string;
@@ -29,7 +30,7 @@ export type OrderRecord = {
 };
 
 const ORDER_COLUMNS = `id, request_key, customer_name, customer_email, shipping_address, customer_note,
-  items, total_cents, coupon_code, discount_cents, currency, status, fulfillment_status, tracking_number, owner_note,
+  items, total_cents, coupon_code, discount_cents, discount_label, currency, status, fulfillment_status, tracking_number, owner_note,
   caravel_checkout_id, caravel_checkout_url, caravel_merchant_id, payout_tx_hash, test,
   created_at, alert_sent_at`;
 
@@ -40,6 +41,7 @@ const ORDER_COLUMN_SQL = [
   "alter table orders add column if not exists alert_sent_at timestamptz",
   "alter table orders add column if not exists coupon_code text",
   "alter table orders add column if not exists discount_cents integer not null default 0",
+  "alter table orders add column if not exists discount_label text",
 ];
 
 const ALERT_STATUSES = new Set(["paid", "test_paid", "review", "underpaid", "shortfall"]);
@@ -80,6 +82,7 @@ function mapOrder(row: Record<string, unknown>): OrderRecord {
     total_cents: Number(row.total_cents),
     coupon_code: row.coupon_code ? String(row.coupon_code) : null,
     discount_cents: Number(row.discount_cents ?? 0),
+    discount_label: row.discount_label ? String(row.discount_label) : null,
     currency: String(row.currency),
     status: String(row.status),
     fulfillment_status: String(row.fulfillment_status ?? "new"),
@@ -155,14 +158,15 @@ export async function insertOrder(order: {
   totalCents: number;
   couponCode: string | null;
   discountCents: number;
+  discountLabel: string | null;
   test: boolean;
 }): Promise<OrderRecord> {
   await ensureOrdersColumns();
   await sql(
     `insert into orders (
       id, request_key, customer_name, customer_email, shipping_address, customer_note,
-      items, total_cents, coupon_code, discount_cents, currency, status, ruo_acknowledged_at, test
-    ) values ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,'USD','awaiting_payment', now(), $11)`,
+      items, total_cents, coupon_code, discount_cents, discount_label, currency, status, ruo_acknowledged_at, test
+    ) values ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,'USD','awaiting_payment', now(), $12)`,
     [
       order.id,
       order.requestKey,
@@ -174,6 +178,7 @@ export async function insertOrder(order: {
       order.totalCents,
       order.couponCode,
       order.discountCents,
+      order.discountLabel,
       order.test,
     ],
   );
@@ -225,6 +230,7 @@ async function claimAndSendOrderAlert(orderId: string, nextStatus: string): Prom
         total_cents: order.total_cents,
         coupon_code: order.coupon_code,
         discount_cents: order.discount_cents,
+        discount_label: order.discount_label,
         currency: order.currency,
         payout_tx_hash: order.payout_tx_hash,
         test: order.test,

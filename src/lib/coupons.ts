@@ -1,5 +1,3 @@
-import { FLAT_SHIPPING_CENTS, cartTotalCents } from "@/lib/prices";
-
 export type CouponDefinition = {
   code: string;
   percentOff: number;
@@ -48,35 +46,5 @@ export function lookupCoupon(raw: string | null | undefined, subtotalCents = 0):
     percentOff: coupon.percentOff,
     label: coupon.label,
     discountCents: discountCentsFor(subtotalCents, coupon.percentOff),
-  };
-}
-
-export function checkoutOrderTotals(
-  items: { slug: string; quantity: number }[],
-  couponCode?: string | null,
-  prices?: Record<string, number>,
-) {
-  const subtotalCents = cartTotalCents(items, prices);
-  const normalized = normalizeCouponCode(couponCode);
-  let discountCents = 0;
-  let appliedCode: string | null = null;
-  let percentOff = 0;
-  let label: string | null = null;
-  if (normalized) {
-    const applied = lookupCoupon(normalized, subtotalCents);
-    if (!applied.valid) throw new Error(applied.error);
-    discountCents = applied.discountCents;
-    appliedCode = applied.code;
-    percentOff = applied.percentOff;
-    label = applied.label;
-  }
-  return {
-    subtotalCents,
-    discountCents,
-    shippingCents: FLAT_SHIPPING_CENTS,
-    totalCents: subtotalCents - discountCents + FLAT_SHIPPING_CENTS,
-    couponCode: appliedCode,
-    percentOff,
-    label,
   };
 }

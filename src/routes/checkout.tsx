@@ -15,7 +15,8 @@ import { useAuthSession } from "@/lib/use-auth-session";
 import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
 import { compounds } from "@/lib/compounds";
-import { checkoutOrderTotals, lookupCoupon } from "@/lib/coupons";
+import { lookupCoupon } from "@/lib/coupons";
+import { checkoutOrderTotals } from "@/lib/discounts";
 import { FLAT_SHIPPING_CENTS, formatUsd, priceCents } from "@/lib/prices";
 import { startCaravelCheckout } from "@/lib/checkout.functions";
 
@@ -59,7 +60,7 @@ function Checkout() {
   const priced = cart.items.length > 0 && !missing;
   const totals = priced ? checkoutOrderTotals(cart.items, appliedCoupon) : null;
   const subtotal = totals?.subtotalCents ?? 0;
-  const discountCents = totals?.discountCents ?? 0;
+  const discountCents = totals?.appliedDiscountCents ?? 0;
   const total = totals?.totalCents ?? 0;
   const gate = checkoutGate(ready, Boolean(user));
 
@@ -250,9 +251,19 @@ function Checkout() {
                       )}
                     </div>
                   </label>
-                  {appliedCoupon && totals ? (
+                  {totals ? (
+                    <p role="status" className="mt-3 text-sm text-success">
+                      {totals.offerMessage}. Water 3 mL does not count toward this offer.
+                    </p>
+                  ) : null}
+                  {appliedCoupon && totals?.appliedDiscountType === "coupon" ? (
                     <p role="status" className="mt-2 text-sm text-success">
-                      {appliedCoupon} applied — {totals.percentOff}% off items
+                      {appliedCoupon} applied — {totals.couponPercentOff}% off items
+                    </p>
+                  ) : null}
+                  {appliedCoupon && totals?.discountsDoNotStack ? (
+                    <p role="status" className="mt-2 text-sm text-success">
+                      Best discount applied — discounts don't stack
                     </p>
                   ) : null}
                   {couponError ? (
@@ -266,10 +277,12 @@ function Checkout() {
                     <dt>Subtotal</dt>
                     <dd>{formatUsd(subtotal)} USD</dd>
                   </div>
-                  {appliedCoupon && totals ? (
+                  {totals && totals.appliedDiscountCents > 0 ? (
                     <div className="flex items-baseline justify-between gap-4 text-sm">
                       <dt>
-                        Discount ({appliedCoupon}, {totals.percentOff}% off)
+                        {totals.appliedDiscountType === "coupon"
+                          ? `Discount (${totals.appliedCouponCode}, ${totals.couponPercentOff}% off)`
+                          : `Discount (${totals.appliedDiscountLabel})`}
                       </dt>
                       <dd>-{formatUsd(discountCents)}</dd>
                     </div>
