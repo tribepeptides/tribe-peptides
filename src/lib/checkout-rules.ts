@@ -10,6 +10,7 @@ export const requestSchema = z.object({
   note: z.string().trim().max(2000),
   confirm: z.literal(true),
   requestKey: z.string().uuid(),
+  couponCode: z.string().max(40).optional(),
 });
 
 export function requireVerified(status: string | undefined) {

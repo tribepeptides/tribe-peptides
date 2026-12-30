@@ -15,7 +15,8 @@ import { useAuthSession } from "@/lib/use-auth-session";
 import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
 import { compounds } from "@/lib/compounds";
-import { FLAT_SHIPPING_CENTS, cartTotalCents, formatUsd, orderTotalCents, priceCents } from "@/lib/prices";
+import { checkoutOrderTotals, lookupCoupon } from "@/lib/coupons";
+import { FLAT_SHIPPING_CENTS, formatUsd, priceCents } from "@/lib/prices";
 import { startCaravelCheckout } from "@/lib/checkout.functions";
 
 export const Route = createFileRoute("/checkout")({
@@ -45,6 +46,9 @@ function Checkout() {
   const submit = useServerFn(startCaravelCheckout);
   const [confirmed, setConfirmed] = useState(false);
   const [requestKey, setRequestKey] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
+  const [couponError, setCouponError] = useState("");
   const mutation = useMutation({
     mutationFn: (data: unknown) => submit({ data }),
     onSuccess: (result) => {
@@ -53,9 +57,29 @@ function Checkout() {
   });
   const missing = cart.items.some((item) => !priceCents[item.slug]);
   const priced = cart.items.length > 0 && !missing;
-  const subtotal = priced ? cartTotalCents(cart.items) : 0;
-  const total = priced ? orderTotalCents(cart.items) : 0;
+  const totals = priced ? checkoutOrderTotals(cart.items, appliedCoupon) : null;
+  const subtotal = totals?.subtotalCents ?? 0;
+  const discountCents = totals?.discountCents ?? 0;
+  const total = totals?.totalCents ?? 0;
   const gate = checkoutGate(ready, Boolean(user));
+
+  function applyCoupon() {
+    const result = lookupCoupon(couponInput, subtotal);
+    if (!result.valid) {
+      setAppliedCoupon(null);
+      setCouponError(result.error);
+      return;
+    }
+    setAppliedCoupon(result.code);
+    setCouponInput(result.code);
+    setCouponError("");
+  }
+
+  function removeCoupon() {
+    setAppliedCoupon(null);
+    setCouponInput("");
+    setCouponError("");
+  }
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,6 +94,7 @@ function Checkout() {
       note: values.get("note") ?? "",
       confirm: confirmed,
       requestKey: key,
+      couponCode: appliedCoupon ?? undefined,
     });
   }
 
@@ -127,7 +152,7 @@ function Checkout() {
           </button>
         </p>
       ) : null}
-      <PaymentNote />
+      <PaymentNote totalCents={priced ? total : undefined} />
       {!cart.items.length ? (
         <Button asChild variant="outline" className="mt-8">
           <Link to="/compounds">Choose compounds</Link>
@@ -193,20 +218,72 @@ function Checkout() {
                 Contact to order — some prices are not set yet
               </p>
             ) : (
-              <dl className="mt-5 space-y-2 border-t border-border pt-4 font-display font-semibold tracking-tight">
-                <div className="flex items-baseline justify-between gap-4 text-sm">
-                  <dt>Subtotal</dt>
-                  <dd>{formatUsd(subtotal)} USD</dd>
+              <>
+                <div className="mt-5 border-t border-border pt-4">
+                  <label className="block space-y-2 text-sm" htmlFor="coupon-code">
+                    Coupon code
+                    <div className="flex gap-2">
+                      <Input
+                        id="coupon-code"
+                        value={couponInput}
+                        onChange={(event) => setCouponInput(event.target.value)}
+                        maxLength={40}
+                        autoComplete="off"
+                        spellCheck={false}
+                        placeholder="Enter code"
+                        disabled={Boolean(appliedCoupon)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter") {
+                            event.preventDefault();
+                            if (!appliedCoupon) applyCoupon();
+                          }
+                        }}
+                      />
+                      {appliedCoupon ? (
+                        <Button type="button" variant="outline" onClick={removeCoupon}>
+                          Remove
+                        </Button>
+                      ) : (
+                        <Button type="button" variant="outline" onClick={applyCoupon}>
+                          Apply
+                        </Button>
+                      )}
+                    </div>
+                  </label>
+                  {appliedCoupon && totals ? (
+                    <p role="status" className="mt-2 text-sm text-success">
+                      {appliedCoupon} applied — {totals.percentOff}% off items
+                    </p>
+                  ) : null}
+                  {couponError ? (
+                    <p role="alert" className="mt-2 text-sm text-primary">
+                      {couponError}
+                    </p>
+                  ) : null}
                 </div>
-                <div className="flex items-baseline justify-between gap-4 text-sm">
-                  <dt>Flat-rate shipping</dt>
-                  <dd>{formatUsd(FLAT_SHIPPING_CENTS)}</dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 pt-2 text-xl">
-                  <dt>Total</dt>
-                  <dd>{formatUsd(total)} USD</dd>
-                </div>
-              </dl>
+                <dl className="mt-5 space-y-2 border-t border-border pt-4 font-display font-semibold tracking-tight">
+                  <div className="flex items-baseline justify-between gap-4 text-sm">
+                    <dt>Subtotal</dt>
+                    <dd>{formatUsd(subtotal)} USD</dd>
+                  </div>
+                  {appliedCoupon && totals ? (
+                    <div className="flex items-baseline justify-between gap-4 text-sm">
+                      <dt>
+                        Discount ({appliedCoupon}, {totals.percentOff}% off)
+                      </dt>
+                      <dd>-{formatUsd(discountCents)}</dd>
+                    </div>
+                  ) : null}
+                  <div className="flex items-baseline justify-between gap-4 text-sm">
+                    <dt>Flat-rate shipping</dt>
+                    <dd>{formatUsd(FLAT_SHIPPING_CENTS)}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 pt-2 text-xl">
+                    <dt>Total</dt>
+                    <dd>{formatUsd(total)} USD</dd>
+                  </div>
+                </dl>
+              </>
             )}
             <p className="mt-1 text-xs text-muted-foreground">
               You will choose card, Apple Pay, Google Pay, or crypto on the next page.

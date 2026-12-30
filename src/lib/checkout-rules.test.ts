@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { requireVerified, requireOrderingOpen } from "./checkout-rules";
+import { requestSchema, requireVerified, requireOrderingOpen } from "./checkout-rules";
 import { orderingEnabled } from "./site-config";
 import { normalizeHttpsOrigin, safeCaravelCheckoutUrl, usdAmount } from "./caravel-origin";
 
@@ -10,6 +10,19 @@ test("rejected researchers cannot submit requests", () => assert.throws(() => re
 test("order requests are blocked while ordering is switched off", () => assert.throws(() => requireOrderingOpen(false)));
 test("order requests are allowed once ordering is switched on", () => assert.doesNotThrow(() => requireOrderingOpen(true)));
 test("checkout is switched on", () => assert.equal(orderingEnabled, true));
+test("checkout requests may include an optional coupon code", () => {
+  const parsed = requestSchema.parse({
+    items: [{ slug: "bpc-157", quantity: 1 }],
+    name: "A Researcher",
+    email: "researcher@example.com",
+    address: "1 Lab Way",
+    note: "",
+    confirm: true,
+    requestKey: "11111111-1111-4111-8111-111111111111",
+    couponCode: " family20 ",
+  });
+  assert.equal(parsed.couponCode, " family20 ");
+});
 test("only https origins are accepted for Caravel site URLs", () => {
   assert.equal(normalizeHttpsOrigin("https://mytribepeptides.com"), "https://mytribepeptides.com");
   assert.equal(normalizeHttpsOrigin("http://127.0.0.1:3000"), null);
