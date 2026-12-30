@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { PaymentNote } from "@/components/site/PaymentNote";
 import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
-import { compounds, hasWhiteStudioImage } from "@/lib/compounds";
+import { compounds } from "@/lib/compounds";
 import { FLAT_SHIPPING_CENTS, cartTotalCents, formatUsd, orderTotalCents, priceCents } from "@/lib/prices";
 
 export const Route = createFileRoute("/cart")({
@@ -59,7 +59,7 @@ function Cart() {
           const unit = priceCents[item.slug];
           return (
             <div key={item.slug} className="flex items-center gap-4 py-5">
-              <img src={compound.image} alt={compound.name} className={hasWhiteStudioImage(compound.slug) ? "size-20 shrink-0 studio-vial-thumb" : "size-20 rounded-sm object-cover"} />
+              <img src={compound.image} alt={compound.name} className="size-20 rounded-sm object-cover" />
               <div className="min-w-0 flex-1">
                 <h2 className="text-lg">{compound.name}</h2>
                 <p className="text-xs text-muted-foreground">{compound.catalog}</p>

@@ -6,7 +6,7 @@ import { useCart } from "@/lib/cart";
 import { orderingEnabled } from "@/lib/site-config";
 import { formatUsd, priceCents } from "@/lib/prices";
 
-import { getCompound, hasWhiteStudioImage } from "@/lib/compounds";
+import { getCompound } from "@/lib/compounds";
 import { publishedCoaForSlug } from "@/lib/coas";
 
 export const Route = createFileRoute("/compounds/$slug")({
@@ -81,21 +81,11 @@ function CompoundDetail() {
     <article>
       <div className="border-b border-border/70 surface-deep">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-2 md:px-8 md:py-16">
-          <div
-            className={
-              hasWhiteStudioImage(compound.slug)
-                ? "vial-stage vial-stage-white relative aspect-square w-full overflow-hidden bg-white"
-                : "vial-stage relative aspect-square w-full overflow-hidden"
-            }
-          >
+          <div className="vial-stage relative aspect-square w-full overflow-hidden">
             <img
               src={compound.image}
               alt={`${compound.name} vial photograph`}
-              className={
-                hasWhiteStudioImage(compound.slug)
-                  ? "vial-stage-photo vial-stage-photo-white absolute inset-0 h-full w-full object-contain"
-                  : "vial-stage-photo absolute inset-0 h-full w-full"
-              }
+              className="vial-stage-photo absolute inset-0 h-full w-full"
               width={1024}
               height={1024}
             />

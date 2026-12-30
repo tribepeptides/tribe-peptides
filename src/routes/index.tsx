@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import heroVials from "@/assets/hero-vials-studio.jpg";
 import salmon from "@/assets/salmon-emblem.png";
-import { compounds, hasWhiteStudioImage } from "@/lib/compounds";
+import { compounds } from "@/lib/compounds";
 import { TribalDivider } from "@/components/site/TribalDivider";
 
 const trustMarks = [
@@ -140,11 +140,7 @@ function Home() {
                     loading="lazy"
                     width={1024}
                     height={1024}
-                    className={
-                      hasWhiteStudioImage(compound.slug)
-                        ? "studio-vial-card w-full bg-white object-contain"
-                        : "aspect-square w-full object-cover"
-                    }
+                    className="aspect-square w-full object-cover"
                   />
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="text-base tracking-[0.12em] uppercase">{compound.name}</h3>

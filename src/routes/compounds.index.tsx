@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { formatUsd, priceCents } from "@/lib/prices";
 
-import { compounds, hasWhiteStudioImage } from "@/lib/compounds";
+import { compounds } from "@/lib/compounds";
 
 const catalogFilters = [
   "All",
@@ -103,11 +103,7 @@ function CompoundsIndex() {
                     loading="lazy"
                     width={1024}
                     height={1024}
-                    className={
-                      hasWhiteStudioImage(compound.slug)
-                        ? "studio-vial-card w-full bg-white object-contain"
-                        : "aspect-square w-full object-cover"
-                    }
+                    className="aspect-square w-full object-cover"
                   />
               <div className="flex flex-1 flex-col p-6">
                 <h2 className="break-words text-lg uppercase">{compound.name}</h2>
