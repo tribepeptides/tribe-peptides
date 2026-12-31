@@ -101,7 +101,6 @@ export const compounds: Compound[] = [
     casNumber: "77591-33-4",
     notes: [
       "Manufactured under documented solid-phase synthesis controls.",
-      "Reconstitution guidance is available in the lot documentation on our site.",
     ],
   },
   {

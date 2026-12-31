@@ -12,13 +12,13 @@ export const Route = createFileRoute("/resources")({
       {
         name: "description",
         content:
-          "Handling, storage and reconstitution guidance, documentation references and frequently asked questions for laboratory researchers.",
+          "Storage references, documentation notes and frequently asked questions for laboratory researchers.",
       },
       { property: "og:title", content: "Research Resources — Tribe Peptide Research" },
       {
         property: "og:description",
         content:
-          "Handling, storage and reconstitution guidance plus documentation references for laboratory researchers.",
+          "Storage references and documentation notes for laboratory researchers.",
       },
     ],
   }),
@@ -29,10 +29,6 @@ const guides = [
   {
     title: "Storage & handling",
     body: "Keep lyophilized material at -20 °C in the original sealed vial, protected from light and moisture. Allow vials to reach room temperature before opening to limit condensation.",
-  },
-  {
-    title: "Reconstitution",
-    body: "Use an appropriate sterile diluent for your protocol, add it slowly against the vial wall, and swirl rather than shake. Record the concentration and date on the lot sheet.",
   },
   {
     title: "Documentation",
@@ -64,12 +60,12 @@ function Resources() {
     <>
       <PageHeader
         eyebrow="Research Resources"
-        title="Guidance for the bench"
-        description="Practical references for receiving, storing and documenting research compounds in your laboratory."
+        title="Laboratory references"
+        description="Storage and documentation references for research compounds in your laboratory."
       />
 
       <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {guides.map((guide) => (
             <article key={guide.title} className="rounded-sm border border-border/60 bg-card p-6">
               <h2 className="text-lg tracking-[0.1em] uppercase">{guide.title}</h2>
