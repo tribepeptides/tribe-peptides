@@ -66,11 +66,34 @@ const fixtures: CoaRecord[] = [
   },
 ];
 
-test("the live COA library publishes the five verified third-party reports", () => {
+test("the live COA library publishes the twenty-one verified third-party reports", () => {
   assert.deepEqual(
     publishedCoas().map((record) => record.compoundSlug),
-    ["bpc-157-tb-500", "kpv", "cjc-ipamorelin", "t2", "r3"],
+    [
+      "bpc-157-tb-500",
+      "kpv",
+      "cjc-ipamorelin",
+      "t2",
+      "r3",
+      "bpc-157",
+      "tb-500",
+      "ipamorelin",
+      "ghk-cu",
+      "semax",
+      "klow",
+      "glow",
+      "nad",
+      "mots-c",
+      "tesamorelin",
+      "glutathione",
+      "dsip",
+      "epitalon",
+      "selank",
+      "pt-141",
+      "5-amino-1mq",
+    ],
   );
+  assert.equal(publishedCoas().length, 21);
   assert.equal(
     coas.every((record) => record.status === "published"),
     true,
@@ -86,6 +109,11 @@ test("the live COA library publishes the five verified third-party reports", () 
     assert.equal(coaIdentifierValue(record!), `Report ${record?.lotNumber}`);
     assert.match(record?.notes ?? "", /Lot number unspecified/);
   }
+  const bpc = publishedCoaForSlug("bpc-157");
+  assert.equal(bpc?.lotNumber, "12120826BC10");
+  assert.equal(bpc?.identifierKind, "lot");
+  assert.equal(bpc?.reportId, "CST33024215");
+  assert.equal(coaIdentifierValue(bpc!), "Lot 12120826BC10");
 });
 
 test("published PDF files exist for every live certificate", () => {
@@ -132,7 +160,7 @@ test("compound and category filters narrow published certificates", () => {
     filterCoas(fixtures, { category: "All" }, catalog).map((record) => record.id),
     ["coa-bpc-a", "coa-klow-a"],
   );
-  assert.equal(filterCoas(coas, { category: "All" }, []).length, 5);
+  assert.equal(filterCoas(coas, { category: "All" }, []).length, 21);
   assert.deepEqual(filterCoas(fixtures, { query: "klow", category: "Peptide" }, catalog), []);
 });
 
@@ -176,7 +204,9 @@ test("catalog lot status reports uploading until a published certificate exists"
   assert.equal(status[1]?.statusLabel, "COA Published");
   assert.equal(status[2]?.publishedCount, 0);
   assert.equal(status[2]?.statusLabel, "Certificate uploading");
-  assert.equal(catalogLotStatus(catalog)[0]?.statusLabel, "Certificate uploading");
+  assert.equal(catalogLotStatus(catalog)[0]?.statusLabel, "COA Published");
+  assert.equal(catalogLotStatus(catalog)[0]?.pdfUrl, "/coas/bpc-157-10mg-custides-CST33024215.pdf");
+  assert.equal(catalogLotStatus(catalog)[1]?.statusLabel, "COA Published");
   assert.equal(catalogLotStatus(catalog, coas)[2]?.statusLabel, "COA Published");
   assert.equal(
     catalogLotStatus(catalog, coas)[2]?.pdfUrl,
