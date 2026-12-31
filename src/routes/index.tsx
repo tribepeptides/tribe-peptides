@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import heroVials from "@/assets/hero-vials-studio.jpg";
 import salmon from "@/assets/salmon-emblem.png";
 import { compounds } from "@/lib/compounds";
+import { coaIdentifierValue, publishedCoaForSlug } from "@/lib/coas";
 import { TribalDivider } from "@/components/site/TribalDivider";
 
 const trustMarks = [
@@ -129,7 +130,9 @@ function Home() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
-              {compounds.slice(0, 4).map((compound) => (
+              {compounds.slice(0, 4).map((compound) => {
+                const publishedCoa = publishedCoaForSlug(compound.slug);
+                return (
                 <article
                   key={compound.slug}
                   className="tribal-card flex flex-col rounded-sm bg-card text-card-foreground shadow-[var(--shadow-elevated)]"
@@ -147,6 +150,9 @@ function Home() {
                     <p className="eyebrow mt-2 text-[0.7rem] text-muted-foreground">
                       Catalog # {compound.catalog}
                     </p>
+                    {publishedCoa ? (
+                      <p className="mt-1 text-xs text-muted-foreground">{coaIdentifierValue(publishedCoa)}</p>
+                    ) : null}
                     <p className="mt-1 text-xs text-muted-foreground">{compound.category}</p>
                     <Link
                       to="/compounds/$slug"
@@ -158,7 +164,8 @@ function Home() {
                     </Link>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
 
             <Link

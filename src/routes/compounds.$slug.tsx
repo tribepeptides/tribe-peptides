@@ -70,6 +70,9 @@ function CompoundDetail() {
 
   const specs = [
     ["Catalog number", compound.catalog],
+    ...(publishedCoa
+      ? [[publishedCoa.identifierKind === "report" ? "COA report" : "Lot number", publishedCoa.lotNumber]]
+      : []),
     ["Category", compound.category],
     ["Purity", compound.purity],
     ["Presentation", compound.presentation],

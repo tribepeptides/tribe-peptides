@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { formatUsd, priceCents } from "@/lib/prices";
 
 import { compounds } from "@/lib/compounds";
+import { coaIdentifierValue, publishedCoaForSlug } from "@/lib/coas";
 
 const catalogFilters = [
   "All",
@@ -92,7 +93,9 @@ function CompoundsIndex() {
 
       <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleCompounds.map((compound) => (
+          {visibleCompounds.map((compound) => {
+            const publishedCoa = publishedCoaForSlug(compound.slug);
+            return (
             <article
               key={compound.slug}
               className="tribal-card flex flex-col rounded-sm border border-border/60 bg-card shadow-[var(--shadow-elevated)]"
@@ -110,6 +113,9 @@ function CompoundsIndex() {
                 <p className="eyebrow mt-2 text-[0.7rem] text-muted-foreground">
                   Catalog # {compound.catalog} · {compound.category}
                 </p>
+                {publishedCoa ? (
+                  <p className="mt-1 text-xs text-muted-foreground">{coaIdentifierValue(publishedCoa)}</p>
+                ) : null}
                 <p className="mt-3 text-lg text-primary">
                   {priceCents[compound.slug] ? formatUsd(priceCents[compound.slug] ?? 0) : "Price coming soon"}
                 </p>
@@ -143,7 +149,8 @@ function CompoundsIndex() {
                 </Link>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         <p className="eyebrow mt-12 text-[0.7rem] leading-relaxed text-muted-foreground">

@@ -12,6 +12,7 @@ import {
   publishedCoas,
   type CoaRecord,
 } from "./coas";
+import { catalogAdditions } from "./catalog-additions";
 
 const catalog = [
   { slug: "bpc-157", name: "BPC-157", catalog: "TRB-001", category: "Peptide" },
@@ -114,6 +115,24 @@ test("the live COA library publishes the twenty-one verified third-party reports
   assert.equal(bpc?.identifierKind, "lot");
   assert.equal(bpc?.reportId, "CST33024215");
   assert.equal(coaIdentifierValue(bpc!), "Lot 12120826BC10");
+});
+
+test("product lot labels use published COA identifiers and omit unpublished products", () => {
+  const catalogSlugs = [
+    "bpc-157",
+    "tb-500",
+    "ipamorelin",
+    "ghk-cu",
+    "semax",
+    ...catalogAdditions.map((product) => product.slug),
+  ];
+  const unpublished = catalogSlugs.filter((slug) => !publishedCoaForSlug(slug)).sort();
+  assert.deepEqual(unpublished, ["cerebrolysin", "oxytocin", "pinealon", "sermorelin", "vip", "water"]);
+  assert.equal(coaIdentifierValue(publishedCoaForSlug("bpc-157")!), "Lot 12120826BC10");
+  assert.equal(coaIdentifierValue(publishedCoaForSlug("bpc-157-tb-500")!), "Lot 2601");
+  assert.equal(coaIdentifierValue(publishedCoaForSlug("kpv")!), "Report COA262216-004");
+  assert.equal(publishedCoaForSlug("kpv")?.identifierKind, "report");
+  assert.equal(publishedCoaForSlug("sermorelin"), undefined);
 });
 
 test("published PDF files exist for every live certificate", () => {
